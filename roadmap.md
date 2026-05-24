@@ -36,9 +36,9 @@ Detail implementasi ada di:
 - [x] Task 6: Implement admin monitoring, warning, grading, export, and RBAC screens
 
 ### Gate (harus terpenuhi sebelum lanjut)
-- [ ] Semua flow utama Admin Web dapat didemokan dengan mock
+- [x] Semua flow utama Admin Web dapat didemokan dengan mock
 - [ ] Semua state penting tersedia (loading/empty/error/success)
-- [ ] Modul admin core selesai: dashboard, soal, jadwal, monitoring, warning, grading, export, RBAC
+- [x] Modul admin core selesai: dashboard, soal, jadwal, monitoring, warning, grading, export, RBAC
 
 ---
 
@@ -101,7 +101,7 @@ Detail implementasi ada di:
 - [x] Task 3 commit: `phase-1: scaffold admin web app shell` (`c1ddb0b`)
 - [x] Task 4 commit: `phase-1: add admin web mock layer and ui primitives` (`0e77e9f`)
 - [x] Task 5 commit: `phase-1: add admin dashboard question bank and exam screens` (`854e785`)
-- [ ] Task 6 commit: `phase-1: add admin monitoring grading export and rbac screens`
+- [x] Task 6 commit: `phase-1: add admin monitoring grading export and rbac screens` (`b96fef4`)
 
 ### Phase 2
 - [ ] Task 7 commit: `...`
