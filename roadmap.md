@@ -69,7 +69,8 @@ Catatan:
 ### Checklist Phase
 - [x] Task 12: Create Supabase backend foundation
 - [x] Task 13: Add integration boundaries for web auth and Android session/token services
-- [ ] Task 14: Complete full live integration for auth, exam token, and mock-to-live swap
+- [ ] Task 14: Complete live-ready boundaries (config checks + contract integration notes + mock-to-live markers)
+- [ ] Task 16: Complete full end-to-end live integration (real Supabase wiring for auth/token and active mock-to-live swap)
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [ ] Auth live web + Android berjalan end-to-end
@@ -77,8 +78,8 @@ Catatan:
 - [ ] Mock-to-live boundary benar-benar aktif pada flow utama
 
 Catatan:
-- Task 13 dianggap **placeholder/boundary integration**.
-- Phase 3 belum complete sampai Task 14 menyambungkan live wiring yang benar-benar aktif.
+- Task 13 dan Task 14 adalah tahap boundary/live-ready.
+- Phase 3 belum complete sampai Task 16 selesai.
 
 ---
 
@@ -127,6 +128,7 @@ Catatan:
 - [x] Task 12 commit: `phase-3: create supabase backend foundation` (`23f5a63`)
 - [x] Task 13 commit: `phase-3: add live auth and exam token integration boundaries` (`916a46b`)
 - [ ] Task 14 commit: `...`
+- [ ] Task 16 commit: `...`
 
 ### Phase 4
 - [ ] Task 15 commit: `...`
@@ -140,4 +142,5 @@ Catatan:
 ---
 
 ## Next immediate execution
-- Lanjut ke Task 14 untuk full live integration.
+- Commit Task 14 sebagai boundary-only.
+- Lanjut Task 16 untuk full live end-to-end integration.
