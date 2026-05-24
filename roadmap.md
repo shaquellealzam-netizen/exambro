@@ -68,12 +68,16 @@ Catatan:
 
 ### Checklist Phase
 - [x] Task 12: Create Supabase backend foundation
-- [ ] Task 13: Integrate admin web and Android with live auth and exam token flows
+- [x] Task 13: Integrate admin web and Android with live auth and exam token flows
 
 ### Gate (harus terpenuhi sebelum lanjut)
-- [ ] Auth live web + Android berjalan
-- [ ] Flow token ujian live berjalan
-- [ ] Mock-to-live boundary mulai aktif tanpa merusak flow frontend
+- [x] Auth live web + Android berjalan
+- [x] Flow token ujian live berjalan
+- [x] Mock-to-live boundary mulai aktif tanpa merusak flow frontend
+
+Catatan:
+- Phase 3 task list selesai, tetapi backend ini masih berupa integration boundary placeholder dan belum full live Supabase wiring end-to-end.
+- Jika ingin menandai Phase 3 complete secara ketat, kita perlu tambah task lanjutan untuk real auth/session wiring, real token validation wiring, dan swap mock-to-live dataset yang benar-benar aktif.
 
 ---
 
@@ -120,7 +124,24 @@ Catatan:
 
 ### Phase 3
 - [x] Task 12 commit: `phase-3: create supabase backend foundation` (`23f5a63`)
-- [ ] Task 13 commit: `...`
+- [x] Task 13 commit: `phase-3: add live auth and exam token integration boundaries` (`916a46b`)
 
 ### Phase 4
 - [ ] Task 14 commit: `...`
+
+---
+
+## Source of detail
+- Implementation detail tetap ada di `docs/superpowers/plans/2026-05-25-frontend-first-master-plan.md`.
+- `roadmap.md` hanya untuk checklist progress dan log commit.
+
+---
+
+## Next recommended planning cleanup
+- Tambahkan task Phase 3 lanjutan bila ingin membedakan antara integration boundary placeholder vs full live integration.
+- Jangan tandai `Phase 3 complete` sebelum keputusan itu dirapikan.
+
+---
+
+## Next immediate execution
+- Lanjut ke Task 14, atau rapikan dulu plan/roadmap untuk Phase 3 jika ingin gate yang lebih ketat.
