@@ -51,12 +51,15 @@ Catatan:
 ### Checklist Phase
 - [x] Task 8: Scaffold the Android student app
 - [x] Task 9: Implement student auth, token entry, and exam shell in mock mode
-- [ ] Task 10: Implement student question flows, warning overlay, and resilience states
+- [x] Task 10: Implement student question flows, warning overlay, and resilience states
 
 ### Gate (harus terpenuhi sebelum lanjut)
-- [ ] Flow siswa end-to-end mock selesai (login → token → ujian → warning → submit → hasil)
+- [x] Flow siswa end-to-end mock selesai (login → token → ujian → warning → submit → hasil)
 - [ ] Edge-case UI utama tersedia (internet putus, kamera/permission issue, app backgrounded)
 - [ ] Secure exam UX simulation tervalidasi
+
+Catatan:
+- Phase 2 task list selesai, tetapi gate edge-case dan secure exam UX masih butuh task tambahan jika ingin dianggap full complete.
 
 ---
 
@@ -112,7 +115,7 @@ Catatan:
 ### Phase 2
 - [x] Task 8 commit: `phase-2: scaffold android student app` (`ebc7e2a`)
 - [x] Task 9 commit: `phase-2: add student auth token and exam shell mock flow` (`35eeb7a`)
-- [ ] Task 10 commit: `...`
+- [ ] Task 10 commit: `phase-2: add student question warning and result screens`
 
 ### Phase 3
 - [ ] Task 11 commit: `...`
