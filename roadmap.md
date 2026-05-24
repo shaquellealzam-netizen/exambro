@@ -32,7 +32,7 @@ Detail implementasi ada di:
 ### Checklist Phase
 - [x] Task 3: Scaffold the Next.js admin web app
 - [x] Task 4: Build the admin web design system and mock layer
-- [ ] Task 5: Implement admin dashboard, question bank, and scheduling screens
+- [x] Task 5: Implement admin dashboard, question bank, and scheduling screens
 - [ ] Task 6: Implement admin monitoring, warning, grading, export, and RBAC screens
 
 ### Gate (harus terpenuhi sebelum lanjut)
@@ -100,7 +100,7 @@ Detail implementasi ada di:
 ### Phase 1
 - [x] Task 3 commit: `phase-1: scaffold admin web app shell` (`c1ddb0b`)
 - [x] Task 4 commit: `phase-1: add admin web mock layer and ui primitives` (`0e77e9f`)
-- [ ] Task 5 commit: `...`
+- [ ] Task 5 commit: `phase-1: add admin dashboard question bank and exam screens`
 - [ ] Task 6 commit: `...`
 
 ### Phase 2
