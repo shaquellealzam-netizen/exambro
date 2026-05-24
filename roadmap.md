@@ -68,23 +68,24 @@ Catatan:
 
 ### Checklist Phase
 - [x] Task 12: Create Supabase backend foundation
-- [x] Task 13: Integrate admin web and Android with live auth and exam token flows
+- [x] Task 13: Add integration boundaries for web auth and Android session/token services
+- [ ] Task 14: Complete full live integration for auth, exam token, and mock-to-live swap
 
 ### Gate (harus terpenuhi sebelum lanjut)
-- [x] Auth live web + Android berjalan
-- [x] Flow token ujian live berjalan
-- [x] Mock-to-live boundary mulai aktif tanpa merusak flow frontend
+- [ ] Auth live web + Android berjalan end-to-end
+- [ ] Flow token ujian live berjalan end-to-end
+- [ ] Mock-to-live boundary benar-benar aktif pada flow utama
 
 Catatan:
-- Phase 3 task list selesai, tetapi backend ini masih berupa integration boundary placeholder dan belum full live Supabase wiring end-to-end.
-- Jika ingin menandai Phase 3 complete secara ketat, kita perlu tambah task lanjutan untuk real auth/session wiring, real token validation wiring, dan swap mock-to-live dataset yang benar-benar aktif.
+- Task 13 dianggap **placeholder/boundary integration**.
+- Phase 3 belum complete sampai Task 14 menyambungkan live wiring yang benar-benar aktif.
 
 ---
 
 ## Phase 4 — Hardening, UAT, and Release Readiness
 
 ### Checklist Phase
-- [ ] Task 14: Add realtime warnings, grading integration, export flow, and release checks
+- [ ] Task 15: Add realtime warnings, grading integration, export flow, and release checks
 
 ### Gate (closure)
 - [ ] Checklist UAT tersedia dan terisi
@@ -125,9 +126,10 @@ Catatan:
 ### Phase 3
 - [x] Task 12 commit: `phase-3: create supabase backend foundation` (`23f5a63`)
 - [x] Task 13 commit: `phase-3: add live auth and exam token integration boundaries` (`916a46b`)
+- [ ] Task 14 commit: `...`
 
 ### Phase 4
-- [ ] Task 14 commit: `...`
+- [ ] Task 15 commit: `...`
 
 ---
 
@@ -137,11 +139,5 @@ Catatan:
 
 ---
 
-## Next recommended planning cleanup
-- Tambahkan task Phase 3 lanjutan bila ingin membedakan antara integration boundary placeholder vs full live integration.
-- Jangan tandai `Phase 3 complete` sebelum keputusan itu dirapikan.
-
----
-
 ## Next immediate execution
-- Lanjut ke Task 14, atau rapikan dulu plan/roadmap untuk Phase 3 jika ingin gate yang lebih ketat.
+- Lanjut ke Task 14 untuk full live integration.
