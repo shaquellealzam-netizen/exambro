@@ -14,5 +14,4 @@ build/
 .env.*
 apps/student-android/.cxx/
 supabase/.temp/
-
 .worktrees/
