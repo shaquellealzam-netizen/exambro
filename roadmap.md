@@ -128,7 +128,7 @@ Catatan:
 - [x] Task 12 commit: `phase-3: create supabase backend foundation` (`23f5a63`)
 - [x] Task 13 commit: `phase-3: add live auth and exam token integration boundaries` (`916a46b`)
 - [x] Task 14 commit: `phase-3: complete live-ready integration boundaries` (`d232a21`)
-- [ ] Task 16 commit: `phase-3: complete runtime-ready live wiring foundation`
+- [x] Task 16 commit: `phase-3: complete runtime-ready live wiring foundation` (`d1ee62b`)
 
 ### Phase 4
 - [ ] Task 15 commit: `...`
