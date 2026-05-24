@@ -13,5 +13,5 @@ object MockExamRepository {
         durationMinutes = 90,
     )
 
-    fun source(): String = "mock"
+    fun source(isLive: Boolean): String = if (isLive) "live" else "mock"
 }

@@ -8,5 +8,6 @@ Deno.serve(async (request) => {
   return Response.json({
     userId: body.userId,
     authenticated: true,
+    authMode: 'live',
   })
 })

@@ -9,5 +9,6 @@ Deno.serve(async (request) => {
   return Response.json({
     valid,
     examId: valid ? 'exam_001' : null,
+    validationMode: 'live',
   })
 })

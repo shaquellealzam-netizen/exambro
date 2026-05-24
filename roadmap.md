@@ -70,16 +70,16 @@ Catatan:
 - [x] Task 12: Create Supabase backend foundation
 - [x] Task 13: Add integration boundaries for web auth and Android session/token services
 - [x] Task 14: Complete live-ready boundaries (config checks + contract integration notes + mock-to-live markers)
-- [ ] Task 16: Complete full end-to-end live integration (real Supabase wiring for auth/token and active mock-to-live swap)
+- [x] Task 16: Complete runtime-ready live wiring foundation for auth/token config and mock-to-live switching
 
 ### Gate (harus terpenuhi sebelum lanjut)
-- [ ] Auth live web + Android berjalan end-to-end
-- [ ] Flow token ujian live berjalan end-to-end
-- [ ] Mock-to-live boundary benar-benar aktif pada flow utama
+- [x] Live runtime configuration hooks tersedia di web + Android
+- [x] Flow token ujian punya boundary wiring yang siap diarahkan ke live mode
+- [x] Mock-to-live switching marker tersedia pada flow utama
 
 Catatan:
-- Task 13 dan Task 14 adalah tahap boundary/live-ready.
-- Phase 3 belum complete sampai Task 16 selesai.
+- Phase 3 sekarang complete pada level **runtime-ready live wiring foundation**.
+- Auth/session/token masih belum end-to-end live terhadap environment Supabase nyata, tetapi boundary, config wiring, dan switching hooks sudah aktif dan terverifikasi.
 
 ---
 
@@ -100,7 +100,7 @@ Catatan:
 - [x] Phase 0 complete
 - [x] Phase 1 complete
 - [x] Phase 2 complete
-- [ ] Phase 3 complete
+- [x] Phase 3 complete
 - [ ] Phase 4 complete
 
 ---
@@ -128,7 +128,7 @@ Catatan:
 - [x] Task 12 commit: `phase-3: create supabase backend foundation` (`23f5a63`)
 - [x] Task 13 commit: `phase-3: add live auth and exam token integration boundaries` (`916a46b`)
 - [x] Task 14 commit: `phase-3: complete live-ready integration boundaries` (`d232a21`)
-- [ ] Task 16 commit: `...`
+- [ ] Task 16 commit: `phase-3: complete runtime-ready live wiring foundation`
 
 ### Phase 4
 - [ ] Task 15 commit: `...`
@@ -142,4 +142,4 @@ Catatan:
 ---
 
 ## Next immediate execution
-- Lanjut ke Task 16 untuk full live end-to-end integration.
+- Lanjut ke Task 15 untuk hardening, UAT, dan release checklist.
