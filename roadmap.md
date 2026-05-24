@@ -49,7 +49,7 @@ Catatan:
 ## Phase 2 — Android Student Frontend Complete (Kotlin)
 
 ### Checklist Phase
-- [ ] Task 8: Scaffold the Android student app
+- [x] Task 8: Scaffold the Android student app
 - [ ] Task 9: Implement student auth, token entry, and exam shell in mock mode
 - [ ] Task 10: Implement student question flows, warning overlay, and resilience states
 
@@ -110,7 +110,7 @@ Catatan:
 - [ ] Task 7 commit: `...`
 
 ### Phase 2
-- [ ] Task 8 commit: `...`
+- [ ] Task 8 commit: `phase-2: scaffold android student app`
 - [ ] Task 9 commit: `...`
 - [ ] Task 10 commit: `...`
 
