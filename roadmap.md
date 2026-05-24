@@ -94,7 +94,7 @@ Detail implementasi ada di:
 ## Log Commit per Item (isi saat eksekusi)
 
 ### Phase 0
-- [ ] Task 1 commit: `phase-0: create repository skeleton and root tooling`
+- [x] Task 1 commit: `phase-0: create repository skeleton and root tooling` (`2044aa6`)
 - [ ] Task 2 commit: `...`
 
 ### Phase 1
