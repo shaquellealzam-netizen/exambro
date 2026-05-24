@@ -34,15 +34,15 @@ Detail implementasi ada di:
 - [x] Task 4: Build the admin web design system and mock layer
 - [x] Task 5: Implement admin dashboard, question bank, and scheduling screens
 - [x] Task 6: Implement admin monitoring, warning, grading, export, and RBAC screens
-- [ ] Task 7: Add cross-cutting loading, empty, error, and success states for admin web
+- [x] Task 7: Add cross-cutting loading, empty, error, and success states for admin web
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [x] Semua flow utama Admin Web dapat didemokan dengan mock
-- [ ] Semua state penting tersedia (loading/empty/error/success)
+- [x] Semua state penting tersedia (loading/empty/error/success)
 - [x] Modul admin core selesai: dashboard, soal, jadwal, monitoring, warning, grading, export, RBAC
 
 Catatan:
-- Phase 1 belum complete sampai Task 7 selesai dan gate state penting terpenuhi.
+- Phase 1 complete.
 
 ---
 
@@ -88,7 +88,7 @@ Catatan:
 ## Eksekusi Berurutan (wajib)
 
 - [x] Phase 0 complete
-- [ ] Phase 1 complete
+- [x] Phase 1 complete
 - [ ] Phase 2 complete
 - [ ] Phase 3 complete
 - [ ] Phase 4 complete
@@ -106,7 +106,7 @@ Catatan:
 - [x] Task 4 commit: `phase-1: add admin web mock layer and ui primitives` (`0e77e9f`)
 - [x] Task 5 commit: `phase-1: add admin dashboard question bank and exam screens` (`854e785`)
 - [x] Task 6 commit: `phase-1: add admin monitoring grading export and rbac screens` (`b96fef4`)
-- [ ] Task 7 commit: `...`
+- [ ] Task 7 commit: `phase-1: add admin web cross-cutting states`
 - [ ] Task 7 commit: `...`
 
 ### Phase 2
