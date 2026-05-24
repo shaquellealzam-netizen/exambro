@@ -67,7 +67,7 @@ Catatan:
 ## Phase 3 — Backend & Supabase Integration
 
 ### Checklist Phase
-- [ ] Task 12: Create Supabase backend foundation
+- [x] Task 12: Create Supabase backend foundation
 - [ ] Task 13: Integrate admin web and Android with live auth and exam token flows
 
 ### Gate (harus terpenuhi sebelum lanjut)
@@ -119,7 +119,7 @@ Catatan:
 - [x] Task 11 commit: `phase-2: add android edge-case and secure exam states` (`721dcbf`)
 
 ### Phase 3
-- [ ] Task 12 commit: `...`
+- [ ] Task 12 commit: `phase-3: create supabase backend foundation`
 - [ ] Task 13 commit: `...`
 
 ### Phase 4

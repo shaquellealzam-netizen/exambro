@@ -1,0 +1,12 @@
+interface SessionPayload {
+  userId: string
+}
+
+Deno.serve(async (request) => {
+  const body = (await request.json()) as SessionPayload
+
+  return Response.json({
+    userId: body.userId,
+    authenticated: true,
+  })
+})
