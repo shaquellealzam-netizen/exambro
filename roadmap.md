@@ -30,7 +30,7 @@ Detail implementasi ada di:
 ## Phase 1 — Admin Web Frontend Complete (Next.js)
 
 ### Checklist Phase
-- [ ] Task 3: Scaffold the Next.js admin web app
+- [x] Task 3: Scaffold the Next.js admin web app
 - [ ] Task 4: Build the admin web design system and mock layer
 - [ ] Task 5: Implement admin dashboard, question bank, and scheduling screens
 - [ ] Task 6: Implement admin monitoring, warning, grading, export, and RBAC screens
@@ -98,7 +98,7 @@ Detail implementasi ada di:
 - [x] Task 2 commit: `phase-0: freeze frontend mock contracts v1` (`5866cb0`)
 
 ### Phase 1
-- [ ] Task 3 commit: `...`
+- [ ] Task 3 commit: `phase-1: scaffold admin web app shell`
 - [ ] Task 4 commit: `...`
 - [ ] Task 5 commit: `...`
 - [ ] Task 6 commit: `...`
