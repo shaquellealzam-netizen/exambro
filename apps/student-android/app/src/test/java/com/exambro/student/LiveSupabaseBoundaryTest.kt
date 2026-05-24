@@ -1,12 +1,12 @@
 package com.exambro.student
 
 import com.exambro.student.data.SupabaseSessionRepository
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LiveSupabaseBoundaryTest {
     @Test
-    fun supabaseSession_defaultsToNotConfigured() {
-        assertFalse(SupabaseSessionRepository().isConfigured())
+    fun supabaseSession_detectsLiveConfiguration() {
+        assertTrue(SupabaseSessionRepository().isConfigured())
     }
 }
