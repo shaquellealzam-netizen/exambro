@@ -34,20 +34,24 @@ Detail implementasi ada di:
 - [x] Task 4: Build the admin web design system and mock layer
 - [x] Task 5: Implement admin dashboard, question bank, and scheduling screens
 - [x] Task 6: Implement admin monitoring, warning, grading, export, and RBAC screens
+- [ ] Task 7: Add cross-cutting loading, empty, error, and success states for admin web
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [x] Semua flow utama Admin Web dapat didemokan dengan mock
 - [ ] Semua state penting tersedia (loading/empty/error/success)
 - [x] Modul admin core selesai: dashboard, soal, jadwal, monitoring, warning, grading, export, RBAC
 
+Catatan:
+- Phase 1 belum complete sampai Task 7 selesai dan gate state penting terpenuhi.
+
 ---
 
 ## Phase 2 — Android Student Frontend Complete (Kotlin)
 
 ### Checklist Phase
-- [ ] Task 7: Scaffold the Android student app
-- [ ] Task 8: Implement student auth, token entry, and exam shell in mock mode
-- [ ] Task 9: Implement student question flows, warning overlay, and resilience states
+- [ ] Task 8: Scaffold the Android student app
+- [ ] Task 9: Implement student auth, token entry, and exam shell in mock mode
+- [ ] Task 10: Implement student question flows, warning overlay, and resilience states
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [ ] Flow siswa end-to-end mock selesai (login → token → ujian → warning → submit → hasil)
@@ -59,8 +63,8 @@ Detail implementasi ada di:
 ## Phase 3 — Backend & Supabase Integration
 
 ### Checklist Phase
-- [ ] Task 10: Create Supabase backend foundation
-- [ ] Task 11: Integrate admin web and Android with live auth and exam token flows
+- [ ] Task 11: Create Supabase backend foundation
+- [ ] Task 12: Integrate admin web and Android with live auth and exam token flows
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [ ] Auth live web + Android berjalan
@@ -72,7 +76,7 @@ Detail implementasi ada di:
 ## Phase 4 — Hardening, UAT, and Release Readiness
 
 ### Checklist Phase
-- [ ] Task 12: Add realtime warnings, grading integration, export flow, and release checks
+- [ ] Task 13: Add realtime warnings, grading integration, export flow, and release checks
 
 ### Gate (closure)
 - [ ] Checklist UAT tersedia dan terisi
@@ -102,15 +106,17 @@ Detail implementasi ada di:
 - [x] Task 4 commit: `phase-1: add admin web mock layer and ui primitives` (`0e77e9f`)
 - [x] Task 5 commit: `phase-1: add admin dashboard question bank and exam screens` (`854e785`)
 - [x] Task 6 commit: `phase-1: add admin monitoring grading export and rbac screens` (`b96fef4`)
+- [ ] Task 7 commit: `...`
+- [ ] Task 7 commit: `...`
 
 ### Phase 2
-- [ ] Task 7 commit: `...`
 - [ ] Task 8 commit: `...`
 - [ ] Task 9 commit: `...`
+- [ ] Task 10 commit: `...`
 
 ### Phase 3
-- [ ] Task 10 commit: `...`
 - [ ] Task 11 commit: `...`
+- [ ] Task 12 commit: `...`
 
 ### Phase 4
-- [ ] Task 12 commit: `...`
+- [ ] Task 13 commit: `...`
