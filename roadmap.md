@@ -98,7 +98,7 @@ Detail implementasi ada di:
 - [x] Task 2 commit: `phase-0: freeze frontend mock contracts v1` (`5866cb0`)
 
 ### Phase 1
-- [ ] Task 3 commit: `phase-1: scaffold admin web app shell`
+- [x] Task 3 commit: `phase-1: scaffold admin web app shell` (`c1ddb0b`)
 - [ ] Task 4 commit: `...`
 - [ ] Task 5 commit: `...`
 - [ ] Task 6 commit: `...`
