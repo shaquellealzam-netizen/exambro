@@ -99,7 +99,7 @@ Detail implementasi ada di:
 
 ### Phase 1
 - [x] Task 3 commit: `phase-1: scaffold admin web app shell` (`c1ddb0b`)
-- [ ] Task 4 commit: `phase-1: add admin web mock layer and ui primitives`
+- [x] Task 4 commit: `phase-1: add admin web mock layer and ui primitives` (`0e77e9f`)
 - [ ] Task 5 commit: `...`
 - [ ] Task 6 commit: `...`
 
