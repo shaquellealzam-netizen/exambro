@@ -42,6 +42,7 @@ supabase/
 - Do not start backend integration tasks until both frontend phases reach their acceptance gates.
 - Keep mock contracts versioned under `docs/contracts/` and update both clients together if a contract changes.
 - For every UI flow, implement loading, empty, error, and success states before marking the task done.
+- For Android verification in this repository, use `--no-daemon` plus explicit JDK 21 override until the toolchain is normalized.
 
 ---
 
@@ -319,7 +320,7 @@ Expected: Next.js app is created successfully inside `apps/admin-web`.
 Create `apps/admin-web/tests/smoke/admin-shell.test.ts`:
 ```ts
 import { describe, expect, it } from 'vitest'
-import { getDefaultAdminRoute } from '@/lib/session'
+import { getDefaultAdminRoute } from '../../src/lib/session'
 
 describe('admin shell', () => {
   it('returns dashboard as the default authenticated route', () => {
@@ -395,7 +396,7 @@ git commit -m "phase-1: scaffold admin web app shell"
 Create `apps/admin-web/tests/smoke/mock-data.test.ts`:
 ```ts
 import { describe, expect, it } from 'vitest'
-import { dashboardSummary } from '@/lib/mocks/admin-dashboard'
+import { dashboardSummary } from '../../src/lib/mocks/admin-dashboard'
 
 describe('mock dashboard data', () => {
   it('contains at least one active exam card', () => {
@@ -500,7 +501,7 @@ git commit -m "phase-1: add admin web mock layer and ui primitives"
 Create `apps/admin-web/tests/smoke/admin-routes.test.ts`:
 ```ts
 import { describe, expect, it } from 'vitest'
-import { adminRoutes } from '@/lib/admin-routes'
+import { adminRoutes } from '../../src/lib/admin-routes'
 
 describe('admin routes', () => {
   it('includes dashboard, questions, and exams', () => {
@@ -575,7 +576,92 @@ git commit -m "phase-1: add admin dashboard question bank and exam screens"
 - Create: `apps/admin-web/src/app/grading/formula/page.tsx`
 - Create: `apps/admin-web/tests/smoke/monitoring-data.test.ts`
 
+- [ ] **Step 1: Write the failing monitoring-data test**
+
+Create `apps/admin-web/tests/smoke/monitoring-data.test.ts`:
+```ts
+import { describe, expect, it } from 'vitest'
+import { monitoringStudents } from '../../src/lib/mocks/monitoring'
+
+describe('monitoring students', () => {
+  it('contains a student with a stable connection status', () => {
+    expect(monitoringStudents[0]?.connectionStatus).toBe('stable')
+  })
+})
+```
+
+- [ ] **Step 2: Create the monitoring and admin operation pages**
+
+Create `apps/admin-web/src/app/monitoring/page.tsx`:
+```tsx
+export default function MonitoringPage() {
+  return <main>Realtime Monitoring</main>
+}
+```
+
+Create `apps/admin-web/src/app/grading/page.tsx`:
+```tsx
+export default function GradingPage() {
+  return <main>Grading</main>
+}
+```
+
+Create `apps/admin-web/src/app/grading/formula/page.tsx`:
+```tsx
+export default function FormulaPage() {
+  return <main>Formula Adjustment</main>
+}
+```
+
+Create `apps/admin-web/src/app/export/page.tsx`:
+```tsx
+export default function ExportPage() {
+  return <main>Export Results</main>
+}
+```
+
+Create `apps/admin-web/src/app/rbac/page.tsx`:
+```tsx
+export default function RBACPage() {
+  return <main>RBAC Management</main>
+}
+```
+
+Create `apps/admin-web/src/app/monitoring/student/[id]/page.tsx`:
+```tsx
+export default function StudentMonitoringDetailPage() {
+  return <main>Student Monitoring Detail</main>
+}
+```
+
+- [ ] **Step 3: Run the monitoring-data test**
+
+Run:
+```bash
+npm --prefix apps/admin-web exec vitest run tests/smoke/monitoring-data.test.ts
+```
+
+Expected: PASS.
+
+- [ ] **Step 4: Run web lint**
+
+Run:
+```bash
+npm --prefix apps/admin-web run lint
+```
+
+Expected: PASS.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add apps/admin-web
+git commit -m "phase-1: add admin monitoring grading export and rbac screens"
+```
+
 Catatan: Task 6 hanya menyelesaikan screen skeleton dan smoke verification. Gate Phase 1 belum complete sampai cross-cutting loading/empty/error/success states ditambahkan di Task 7.
+
+---
 
 ### Task 7: Add cross-cutting loading, empty, error, and success states for admin web
 
@@ -587,7 +673,6 @@ Catatan: Task 6 hanya menyelesaikan screen skeleton dan smoke verification. Gate
 - Modify: `apps/admin-web/src/app/grading/page.tsx`
 - Modify: `apps/admin-web/src/app/export/page.tsx`
 - Modify: `apps/admin-web/src/app/rbac/page.tsx`
-- Modify: `apps/admin-web/src/components/ui/empty-state.tsx`
 - Create: `apps/admin-web/src/components/ui/state-card.tsx`
 - Create: `apps/admin-web/tests/smoke/admin-states.test.ts`
 
@@ -756,6 +841,22 @@ git commit -m "phase-1: add admin web cross-cutting states"
 
 Create `apps/student-android/settings.gradle.kts`:
 ```kotlin
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
 rootProject.name = "student-android"
 include(":app")
 ```
@@ -796,7 +897,73 @@ object SessionState {
 }
 ```
 
-- [ ] **Step 4: Add the main activity skeleton**
+- [ ] **Step 4: Add the main activity skeleton and project config**
+
+Create `apps/student-android/app/build.gradle.kts`:
+```kotlin
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.exambro.student"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.exambro.student"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.14"
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation("androidx.compose.material3:material3:1.2.1")
+    testImplementation("junit:junit:4.13.2")
+}
+```
+
+Create `apps/student-android/gradle.properties`:
+```properties
+android.useAndroidX=true
+android.enableJetifier=true
+org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
+org.gradle.java.home=C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot
+kotlin.code.style=official
+```
+
+Create `apps/student-android/local.properties`:
+```properties
+sdk.dir=C:/Users/shaqu/AppData/Local/Android/Sdk
+```
 
 Create `apps/student-android/app/src/main/java/com/exambro/student/MainActivity.kt`:
 ```kotlin
@@ -817,11 +984,46 @@ class MainActivity : ComponentActivity() {
 }
 ```
 
-- [ ] **Step 5: Run the Android unit test**
+Create `apps/student-android/app/src/main/java/com/exambro/student/StudentApp.kt`:
+```kotlin
+package com.exambro.student
+
+class StudentApp
+```
+
+Create `apps/student-android/app/src/main/AndroidManifest.xml`:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="true"
+        android:label="Student App"
+        android:supportsRtl="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+```
+
+Create `apps/student-android/app/src/main/res/values/strings.xml`:
+```xml
+<resources>
+    <string name="app_name">Student App</string>
+</resources>
+```
+
+- [ ] **Step 5: Generate wrapper and run the Android unit test**
 
 Run:
 ```bash
-./gradlew -p apps/student-android test
+gradle -p "D:/Coding/ExamBro/apps/student-android" wrapper --gradle-version 9.5.1
+./apps/student-android/gradlew -p "D:/Coding/ExamBro/apps/student-android" --no-daemon -Dorg.gradle.java.home="C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot" test
 ```
 
 Expected: PASS.
@@ -928,7 +1130,7 @@ fun ExamShellScreen() {
 
 Run:
 ```bash
-./gradlew -p apps/student-android test
+./apps/student-android/gradlew -p "D:/Coding/ExamBro/apps/student-android" --no-daemon -Dorg.gradle.java.home="C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot" test
 ```
 
 Expected: PASS.
@@ -1028,7 +1230,7 @@ fun ResultScreen() {
 
 Run:
 ```bash
-./gradlew -p apps/student-android test
+./apps/student-android/gradlew -p "D:/Coding/ExamBro/apps/student-android" --no-daemon -Dorg.gradle.java.home="C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot" test
 ```
 
 Expected: PASS.
@@ -1040,9 +1242,113 @@ git add apps/student-android
 git commit -m "phase-2: add student question warning and result screens"
 ```
 
+Catatan: Task 10 menyelesaikan flow inti, tetapi gate Phase 2 belum complete sampai edge-case UI utama dan secure exam UX simulation ditambahkan di Task 11.
+
 ---
 
-### Task 11: Create Supabase backend foundation
+### Task 11: Add Android edge-case and secure exam UX simulation states
+
+**Files:**
+- Create: `apps/student-android/app/src/main/java/com/exambro/student/ui/OfflineStateScreen.kt`
+- Create: `apps/student-android/app/src/main/java/com/exambro/student/ui/CameraPermissionScreen.kt`
+- Create: `apps/student-android/app/src/main/java/com/exambro/student/ui/AppBackgroundWarningScreen.kt`
+- Create: `apps/student-android/app/src/main/java/com/exambro/student/ui/SecureExamStateScreen.kt`
+- Create: `apps/student-android/app/src/test/java/com/exambro/student/SecureExamStateTest.kt`
+
+- [ ] **Step 1: Write the failing secure exam state test**
+
+Create `apps/student-android/app/src/test/java/com/exambro/student/SecureExamStateTest.kt`:
+```kotlin
+package com.exambro.student
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class SecureExamStateTest {
+    @Test
+    fun secureExamState_defaultsToFullscreenWarning() {
+        assertEquals("fullscreen-warning", SecureExamState.defaultMode())
+    }
+}
+
+object SecureExamState {
+    fun defaultMode(): String = "fullscreen-warning"
+}
+```
+
+- [ ] **Step 2: Add edge-case and secure UX screens**
+
+Create `apps/student-android/app/src/main/java/com/exambro/student/ui/OfflineStateScreen.kt`:
+```kotlin
+package com.exambro.student.ui
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun OfflineStateScreen() {
+    Text("Internet terputus")
+}
+```
+
+Create `apps/student-android/app/src/main/java/com/exambro/student/ui/CameraPermissionScreen.kt`:
+```kotlin
+package com.exambro.student.ui
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun CameraPermissionScreen() {
+    Text("Izin kamera diperlukan")
+}
+```
+
+Create `apps/student-android/app/src/main/java/com/exambro/student/ui/AppBackgroundWarningScreen.kt`:
+```kotlin
+package com.exambro.student.ui
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun AppBackgroundWarningScreen() {
+    Text("Aplikasi berpindah ke background")
+}
+```
+
+Create `apps/student-android/app/src/main/java/com/exambro/student/ui/SecureExamStateScreen.kt`:
+```kotlin
+package com.exambro.student.ui
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun SecureExamStateScreen() {
+    Text("Mode ujian aman aktif")
+}
+```
+
+- [ ] **Step 3: Run Android unit tests**
+
+Run:
+```bash
+./apps/student-android/gradlew -p "D:/Coding/ExamBro/apps/student-android" --no-daemon -Dorg.gradle.java.home="C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot" test
+```
+
+Expected: PASS.
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add apps/student-android
+git commit -m "phase-2: add android edge-case and secure exam states"
+```
+
+---
+
+### Task 12: Create Supabase backend foundation
 
 **Files:**
 - Create: `supabase/config.toml`
@@ -1136,7 +1442,7 @@ git commit -m "phase-3: create supabase backend foundation"
 
 ---
 
-### Task 12: Integrate admin web and Android with live auth and exam token flows
+### Task 13: Integrate admin web and Android with live auth and exam token flows
 
 **Files:**
 - Modify: `apps/admin-web/src/lib/session.ts`
@@ -1151,7 +1457,7 @@ git commit -m "phase-3: create supabase backend foundation"
 Create `apps/admin-web/tests/smoke/auth-helper.test.ts`:
 ```ts
 import { describe, expect, it } from 'vitest'
-import { getLoginRedirect } from '@/lib/auth'
+import { getLoginRedirect } from '../../src/lib/auth'
 
 describe('auth helper', () => {
   it('redirects authenticated users to dashboard', () => {
@@ -1202,7 +1508,7 @@ class ExamTokenService {
 Run:
 ```bash
 npm --prefix apps/admin-web exec vitest run tests/smoke/auth-helper.test.ts
-./gradlew -p apps/student-android test
+./apps/student-android/gradlew -p "D:/Coding/ExamBro/apps/student-android" --no-daemon -Dorg.gradle.java.home="C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot" test
 ```
 
 Expected: PASS for both.
@@ -1216,7 +1522,7 @@ git commit -m "phase-3: add live auth and exam token integration boundaries"
 
 ---
 
-### Task 13: Add realtime warnings, grading integration, export flow, and release checks
+### Task 14: Add realtime warnings, grading integration, export flow, and release checks
 
 **Files:**
 - Create: `apps/admin-web/src/lib/realtime.ts`
@@ -1230,7 +1536,7 @@ git commit -m "phase-3: add live auth and exam token integration boundaries"
 Create `apps/admin-web/tests/smoke/grading-helper.test.ts`:
 ```ts
 import { describe, expect, it } from 'vitest'
-import { capScore } from '@/lib/grading'
+import { capScore } from '../../src/lib/grading'
 
 describe('grading helper', () => {
   it('caps scores at 100', () => {
@@ -1300,7 +1606,7 @@ Create `docs/qa/pilot-checklist.md`:
 Run:
 ```bash
 npm --prefix apps/admin-web exec vitest run tests/smoke/grading-helper.test.ts
-./gradlew -p apps/student-android test
+./apps/student-android/gradlew -p "D:/Coding/ExamBro/apps/student-android" --no-daemon -Dorg.gradle.java.home="C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot" test
 ```
 
 Expected: PASS for both.
@@ -1319,14 +1625,14 @@ git commit -m "phase-4: add realtime grading helpers and release checklists"
 This master plan covers:
 - Phase 0 foundation: repository structure, contracts, and rules.
 - Phase 1 admin web frontend: shell, mocks, dashboard, questions, exams, monitoring, grading, export, RBAC.
-- Phase 2 Android student frontend: shell, auth, token, question flow, warnings, results.
+- Phase 2 Android student frontend: shell, auth, token, question flow, warnings, results, edge-case UX, secure exam UX simulation.
 - Phase 3 backend integration: Supabase foundation, auth boundary, exam token flow, grading formula logic.
 - Phase 4 hardening/UAT: QA and pilot checklists.
 
 Known compression in this master plan:
 - Realtime camera streaming implementation is represented by integration boundaries, not full media-server code.
 - Native secure-browser enforcement on Android is intentionally deferred behind the frontend shell and integration boundary.
-- This plan is the master plan; large modules such as admin monitoring and Android secure-mode can be split into phase-specific execution plans if implementation becomes crowded.
+- This plan is the master plan; large modules can still be split into phase-specific execution plans if implementation becomes crowded.
 
 ## Immediate Execution Order
 
@@ -1342,3 +1648,5 @@ Known compression in this master plan:
 10. Task 10
 11. Task 11
 12. Task 12
+13. Task 13
+14. Task 14

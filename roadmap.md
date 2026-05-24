@@ -52,6 +52,7 @@ Catatan:
 - [x] Task 8: Scaffold the Android student app
 - [x] Task 9: Implement student auth, token entry, and exam shell in mock mode
 - [x] Task 10: Implement student question flows, warning overlay, and resilience states
+- [ ] Task 11: Add Android edge-case and secure exam UX simulation states
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [x] Flow siswa end-to-end mock selesai (login → token → ujian → warning → submit → hasil)
@@ -59,15 +60,15 @@ Catatan:
 - [ ] Secure exam UX simulation tervalidasi
 
 Catatan:
-- Phase 2 task list selesai, tetapi gate edge-case dan secure exam UX masih butuh task tambahan jika ingin dianggap full complete.
+- Phase 2 belum complete sampai Task 11 selesai dan gate edge-case + secure exam UX terpenuhi.
 
 ---
 
 ## Phase 3 — Backend & Supabase Integration
 
 ### Checklist Phase
-- [ ] Task 11: Create Supabase backend foundation
-- [ ] Task 12: Integrate admin web and Android with live auth and exam token flows
+- [ ] Task 12: Create Supabase backend foundation
+- [ ] Task 13: Integrate admin web and Android with live auth and exam token flows
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [ ] Auth live web + Android berjalan
@@ -79,7 +80,7 @@ Catatan:
 ## Phase 4 — Hardening, UAT, and Release Readiness
 
 ### Checklist Phase
-- [ ] Task 13: Add realtime warnings, grading integration, export flow, and release checks
+- [ ] Task 14: Add realtime warnings, grading integration, export flow, and release checks
 
 ### Gate (closure)
 - [ ] Checklist UAT tersedia dan terisi
@@ -110,16 +111,16 @@ Catatan:
 - [x] Task 5 commit: `phase-1: add admin dashboard question bank and exam screens` (`854e785`)
 - [x] Task 6 commit: `phase-1: add admin monitoring grading export and rbac screens` (`b96fef4`)
 - [x] Task 7 commit: `phase-1: add admin web cross-cutting states` (`46a3b8d`)
-- [ ] Task 7 commit: `...`
 
 ### Phase 2
 - [x] Task 8 commit: `phase-2: scaffold android student app` (`ebc7e2a`)
 - [x] Task 9 commit: `phase-2: add student auth token and exam shell mock flow` (`35eeb7a`)
 - [x] Task 10 commit: `phase-2: add student question warning and result screens` (`42c9bd5`)
+- [ ] Task 11 commit: `...`
 
 ### Phase 3
-- [ ] Task 11 commit: `...`
 - [ ] Task 12 commit: `...`
+- [ ] Task 13 commit: `...`
 
 ### Phase 4
-- [ ] Task 13 commit: `...`
+- [ ] Task 14 commit: `...`
