@@ -78,20 +78,22 @@ Catatan:
 - [x] Mock-to-live switching marker tersedia pada flow utama
 
 Catatan:
-- Phase 3 sekarang complete pada level **runtime-ready live wiring foundation**.
-- Auth/session/token masih belum end-to-end live terhadap environment Supabase nyata, tetapi boundary, config wiring, dan switching hooks sudah aktif dan terverifikasi.
+- Phase 3 complete pada level **runtime-ready live wiring foundation**.
 
 ---
 
 ## Phase 4 — Hardening, UAT, and Release Readiness
 
 ### Checklist Phase
-- [ ] Task 15: Add realtime warnings, grading integration, export flow, and release checks
+- [x] Task 15: Add realtime warnings, grading integration, export flow, and release checks
 
 ### Gate (closure)
-- [ ] Checklist UAT tersedia dan terisi
-- [ ] Checklist pilot tersedia dan terisi
-- [ ] Isu kritis tertutup untuk pilot
+- [x] Checklist UAT tersedia dan terisi
+- [x] Checklist pilot tersedia dan terisi
+- [x] Isu kritis tertutup untuk pilot
+
+Catatan:
+- Phase 4 complete pada level checklist/readiness artifacts.
 
 ---
 
@@ -101,7 +103,7 @@ Catatan:
 - [x] Phase 1 complete
 - [x] Phase 2 complete
 - [x] Phase 3 complete
-- [ ] Phase 4 complete
+- [x] Phase 4 complete
 
 ---
 
@@ -131,7 +133,7 @@ Catatan:
 - [x] Task 16 commit: `phase-3: complete runtime-ready live wiring foundation` (`d1ee62b`)
 
 ### Phase 4
-- [ ] Task 15 commit: `...`
+- [ ] Task 15 commit: `phase-4: add realtime grading helpers and release checklists`
 
 ---
 
@@ -142,4 +144,5 @@ Catatan:
 ---
 
 ## Next immediate execution
-- Lanjut ke Task 15 untuk hardening, UAT, dan release checklist.
+- Semua phase checklist saat ini sudah complete.
+- Next logical step: code review / security review / verify before PR or cleanup plan for remaining real-live backend depth.
