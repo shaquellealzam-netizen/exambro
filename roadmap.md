@@ -133,7 +133,7 @@ Catatan:
 - [x] Task 16 commit: `phase-3: complete runtime-ready live wiring foundation` (`d1ee62b`)
 
 ### Phase 4
-- [ ] Task 15 commit: `phase-4: add realtime grading helpers and release checklists`
+- [x] Task 15 commit: `phase-4: add realtime grading helpers and release checklists` (`61bcee2`)
 
 ---
 
