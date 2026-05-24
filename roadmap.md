@@ -119,7 +119,7 @@ Catatan:
 - [x] Task 11 commit: `phase-2: add android edge-case and secure exam states` (`721dcbf`)
 
 ### Phase 3
-- [ ] Task 12 commit: `phase-3: create supabase backend foundation`
+- [x] Task 12 commit: `phase-3: create supabase backend foundation` (`23f5a63`)
 - [ ] Task 13 commit: `...`
 
 ### Phase 4
