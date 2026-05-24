@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+.vscode/
+.idea/
+.gradle/
+local.properties
+build/
+*.iml
+.env
+.env.*
+apps/student-android/.cxx/
+supabase/.temp/

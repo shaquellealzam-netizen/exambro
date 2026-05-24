@@ -1,0 +1,116 @@
+# Roadmap Checklist — CBT Secure Exam System
+
+Dokumen ini adalah **checklist eksekusi phase**.
+Detail implementasi ada di:
+- `docs/superpowers/plans/2026-05-25-frontend-first-master-plan.md`
+
+---
+
+## Aturan Tracking
+
+- Satu item roadmap selesai = satu commit.
+- Jangan lanjut ke phase berikutnya sebelum gate phase aktif terpenuhi.
+- Centang checklist hanya jika output/verifikasi item sudah lengkap.
+
+---
+
+## Phase 0 — Foundation & Alignment
+
+### Checklist Phase
+- [x] Task 1: Create repository skeleton and root tooling
+- [ ] Task 2: Freeze shared contracts for frontend-first development
+
+### Gate (harus terpenuhi sebelum lanjut)
+- [ ] Struktur repo awal siap (`apps`, `docs`, `supabase`)
+- [ ] Kontrak mock v1 terkunci (`auth`, `exam`, `monitoring`, `grading`, `realtime-events`)
+- [ ] Aturan commit & tracking sudah dipakai konsisten
+
+---
+
+## Phase 1 — Admin Web Frontend Complete (Next.js)
+
+### Checklist Phase
+- [ ] Task 3: Scaffold the Next.js admin web app
+- [ ] Task 4: Build the admin web design system and mock layer
+- [ ] Task 5: Implement admin dashboard, question bank, and scheduling screens
+- [ ] Task 6: Implement admin monitoring, warning, grading, export, and RBAC screens
+
+### Gate (harus terpenuhi sebelum lanjut)
+- [ ] Semua flow utama Admin Web dapat didemokan dengan mock
+- [ ] Semua state penting tersedia (loading/empty/error/success)
+- [ ] Modul admin core selesai: dashboard, soal, jadwal, monitoring, warning, grading, export, RBAC
+
+---
+
+## Phase 2 — Android Student Frontend Complete (Kotlin)
+
+### Checklist Phase
+- [ ] Task 7: Scaffold the Android student app
+- [ ] Task 8: Implement student auth, token entry, and exam shell in mock mode
+- [ ] Task 9: Implement student question flows, warning overlay, and resilience states
+
+### Gate (harus terpenuhi sebelum lanjut)
+- [ ] Flow siswa end-to-end mock selesai (login → token → ujian → warning → submit → hasil)
+- [ ] Edge-case UI utama tersedia (internet putus, kamera/permission issue, app backgrounded)
+- [ ] Secure exam UX simulation tervalidasi
+
+---
+
+## Phase 3 — Backend & Supabase Integration
+
+### Checklist Phase
+- [ ] Task 10: Create Supabase backend foundation
+- [ ] Task 11: Integrate admin web and Android with live auth and exam token flows
+
+### Gate (harus terpenuhi sebelum lanjut)
+- [ ] Auth live web + Android berjalan
+- [ ] Flow token ujian live berjalan
+- [ ] Mock-to-live boundary mulai aktif tanpa merusak flow frontend
+
+---
+
+## Phase 4 — Hardening, UAT, and Release Readiness
+
+### Checklist Phase
+- [ ] Task 12: Add realtime warnings, grading integration, export flow, and release checks
+
+### Gate (closure)
+- [ ] Checklist UAT tersedia dan terisi
+- [ ] Checklist pilot tersedia dan terisi
+- [ ] Isu kritis tertutup untuk pilot
+
+---
+
+## Eksekusi Berurutan (wajib)
+
+- [ ] Phase 0 complete
+- [ ] Phase 1 complete
+- [ ] Phase 2 complete
+- [ ] Phase 3 complete
+- [ ] Phase 4 complete
+
+---
+
+## Log Commit per Item (isi saat eksekusi)
+
+### Phase 0
+- [ ] Task 1 commit: `phase-0: create repository skeleton and root tooling`
+- [ ] Task 2 commit: `...`
+
+### Phase 1
+- [ ] Task 3 commit: `...`
+- [ ] Task 4 commit: `...`
+- [ ] Task 5 commit: `...`
+- [ ] Task 6 commit: `...`
+
+### Phase 2
+- [ ] Task 7 commit: `...`
+- [ ] Task 8 commit: `...`
+- [ ] Task 9 commit: `...`
+
+### Phase 3
+- [ ] Task 10 commit: `...`
+- [ ] Task 11 commit: `...`
+
+### Phase 4
+- [ ] Task 12 commit: `...`
