@@ -106,7 +106,7 @@ Catatan:
 - [x] Task 4 commit: `phase-1: add admin web mock layer and ui primitives` (`0e77e9f`)
 - [x] Task 5 commit: `phase-1: add admin dashboard question bank and exam screens` (`854e785`)
 - [x] Task 6 commit: `phase-1: add admin monitoring grading export and rbac screens` (`b96fef4`)
-- [ ] Task 7 commit: `phase-1: add admin web cross-cutting states`
+- [x] Task 7 commit: `phase-1: add admin web cross-cutting states` (`46a3b8d`)
 - [ ] Task 7 commit: `...`
 
 ### Phase 2
