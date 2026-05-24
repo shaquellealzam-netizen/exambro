@@ -110,7 +110,7 @@ Catatan:
 - [ ] Task 7 commit: `...`
 
 ### Phase 2
-- [ ] Task 8 commit: `phase-2: scaffold android student app`
+- [x] Task 8 commit: `phase-2: scaffold android student app` (`ebc7e2a`)
 - [ ] Task 9 commit: `...`
 - [ ] Task 10 commit: `...`
 
