@@ -21,9 +21,9 @@ Detail implementasi ada di:
 - [x] Task 2: Freeze shared contracts for frontend-first development
 
 ### Gate (harus terpenuhi sebelum lanjut)
-- [ ] Struktur repo awal siap (`apps`, `docs`, `supabase`)
-- [ ] Kontrak mock v1 terkunci (`auth`, `exam`, `monitoring`, `grading`, `realtime-events`)
-- [ ] Aturan commit & tracking sudah dipakai konsisten
+- [x] Struktur repo awal siap (`apps`, `docs`, `supabase`)
+- [x] Kontrak mock v1 terkunci (`auth`, `exam`, `monitoring`, `grading`, `realtime-events`)
+- [x] Aturan commit & tracking sudah dipakai konsisten
 
 ---
 
@@ -83,7 +83,7 @@ Detail implementasi ada di:
 
 ## Eksekusi Berurutan (wajib)
 
-- [ ] Phase 0 complete
+- [x] Phase 0 complete
 - [ ] Phase 1 complete
 - [ ] Phase 2 complete
 - [ ] Phase 3 complete
@@ -95,7 +95,7 @@ Detail implementasi ada di:
 
 ### Phase 0
 - [x] Task 1 commit: `phase-0: create repository skeleton and root tooling` (`2044aa6`)
-- [ ] Task 2 commit: `...`
+- [x] Task 2 commit: `phase-0: freeze frontend mock contracts v1` (`5866cb0`)
 
 ### Phase 1
 - [ ] Task 3 commit: `...`
