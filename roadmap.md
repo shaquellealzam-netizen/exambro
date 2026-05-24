@@ -111,7 +111,7 @@ Catatan:
 
 ### Phase 2
 - [x] Task 8 commit: `phase-2: scaffold android student app` (`ebc7e2a`)
-- [ ] Task 9 commit: `phase-2: add student auth token and exam shell mock flow`
+- [x] Task 9 commit: `phase-2: add student auth token and exam shell mock flow` (`35eeb7a`)
 - [ ] Task 10 commit: `...`
 
 ### Phase 3
