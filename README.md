@@ -12,3 +12,10 @@ Frontend-first implementation workspace for the CBT Secure Exam System.
 - `roadmap.md`
 - `docs/superpowers/specs/2026-05-25-frontend-first-roadmap-design.md`
 - `docs/superpowers/plans/2026-05-25-frontend-first-master-plan.md`
+
+## Contracts
+- `docs/contracts/auth.contract.md`
+- `docs/contracts/exam.contract.md`
+- `docs/contracts/monitoring.contract.md`
+- `docs/contracts/grading.contract.md`
+- `docs/contracts/realtime-events.contract.md`

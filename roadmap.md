@@ -18,7 +18,7 @@ Detail implementasi ada di:
 
 ### Checklist Phase
 - [x] Task 1: Create repository skeleton and root tooling
-- [ ] Task 2: Freeze shared contracts for frontend-first development
+- [x] Task 2: Freeze shared contracts for frontend-first development
 
 ### Gate (harus terpenuhi sebelum lanjut)
 - [ ] Struktur repo awal siap (`apps`, `docs`, `supabase`)
