@@ -33,3 +33,7 @@
   "prompt": "Jelaskan proses fotosintesis"
 }
 ```
+
+## Integration note
+- Token validation boundary is implemented.
+- Full live token verification must resolve through Edge Functions in integrated environments.

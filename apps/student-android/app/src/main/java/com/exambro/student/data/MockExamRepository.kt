@@ -12,4 +12,6 @@ object MockExamRepository {
         title = "Matematika Kelas 9",
         durationMinutes = 90,
     )
+
+    fun source(): String = "mock"
 }

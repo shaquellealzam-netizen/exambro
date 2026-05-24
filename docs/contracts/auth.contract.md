@@ -31,3 +31,7 @@
   }
 }
 ```
+
+## Integration note
+- Frontend currently supports mock-safe rendering.
+- Live mode is active when Supabase env/config is present.
