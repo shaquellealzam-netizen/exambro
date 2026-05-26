@@ -1,10 +1,10 @@
-import { isSupabaseConfigured } from '../../lib/session'
+import { getAuthMode } from '../../lib/auth/live-auth'
 
 export default function LoginPage() {
   return (
     <main>
       <h1>Login Admin</h1>
-      <p>{isSupabaseConfigured() ? 'Supabase ready' : 'Supabase belum dikonfigurasi'}</p>
+      <p>{getAuthMode() === 'live' ? 'Supabase ready' : 'Supabase belum dikonfigurasi'}</p>
     </main>
   )
 }
