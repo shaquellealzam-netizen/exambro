@@ -181,7 +181,7 @@ Detail implementasi ada di:
 - [x] Task 3 commit: `phase-5: complete live exam runtime core` (`1fc88af`)
 - [x] Task 4 commit: `phase-5: add timer randomization and media question support` (`0314d4e`)
 - [x] Task 5 commit: `phase-5: enforce android secure exam runtime` (`5890ae0`)
-- [ ] Task 6 commit: `phase-5: enforce camera required and disabled detection`
+- [x] Task 6 commit: `phase-5: enforce camera required and disabled detection` (`d5d4168`)
 - [ ] Task 7 commit: `...`
 - [ ] Task 8 commit: `...`
 - [ ] Task 9 commit: `...`
