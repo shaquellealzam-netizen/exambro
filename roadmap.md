@@ -97,7 +97,7 @@ Detail implementasi ada di:
 - [x] Task 2: Complete live auth for student Android
 - [x] Task 3: Complete live exam runtime core
 - [x] Task 4: Add timer, randomization, and audio/video question support
-- [ ] Task 5: Enforce secure exam runtime on Android
+- [x] Task 5: Enforce secure exam runtime on Android
 - [ ] Task 6: Enforce camera required + camera disabled detection
 - [ ] Task 7: Build warning delivery end-to-end + history
 - [ ] Task 8: Complete camera streaming runtime + admin stream view
@@ -179,8 +179,8 @@ Detail implementasi ada di:
 - [x] Task 1 commit: `phase-5: complete live auth for admin web` (`9779a04`)
 - [x] Task 2 commit: `phase-5: complete live auth for student android` (`8bdb02a`)
 - [x] Task 3 commit: `phase-5: complete live exam runtime core` (`1fc88af`)
-- [ ] Task 4 commit: `...`
-- [ ] Task 5 commit: `...`
+- [x] Task 4 commit: `phase-5: add timer randomization and media question support` (`0314d4e`)
+- [ ] Task 5 commit: `phase-5: enforce android secure exam runtime`
 - [ ] Task 6 commit: `...`
 - [ ] Task 7 commit: `...`
 - [ ] Task 8 commit: `...`
