@@ -101,7 +101,7 @@ Detail implementasi ada di:
 - [x] Task 6: Enforce camera required + camera disabled detection
 - [x] Task 7: Build warning delivery end-to-end + history
 - [x] Task 8: Complete camera streaming runtime + admin stream view
-- [ ] Task 9: Complete admin core modules live (CRUD/import/jadwal/KKM/export/RBAC)
+- [x] Task 9: Complete admin core modules live (CRUD/import/jadwal/KKM/export/RBAC)
 - [ ] Task 10: Enforce session invalidation + multi-device login policy
 - [ ] Task 11: Complete Supabase Realtime/WebSocket event pipeline
 - [ ] Task 12: Complete grading live path (auto + manual essay + formula adjustment + result)
@@ -184,7 +184,7 @@ Detail implementasi ada di:
 - [x] Task 6 commit: `phase-5: enforce camera required and disabled detection` (`d5d4168`)
 - [x] Task 7 commit: `phase-5: complete warning delivery and history` (`b71d620`)
 - [x] Task 8 commit: `phase-5: complete camera streaming runtime and admin stream view` (`0c4ae8c`)
-- [ ] Task 9 commit: `...`
+- [ ] Task 9 commit: `phase-5: complete admin core modules live`
 - [ ] Task 10 commit: `...`
 - [ ] Task 11 commit: `...`
 - [ ] Task 12 commit: `...`
