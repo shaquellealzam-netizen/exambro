@@ -99,7 +99,7 @@ Detail implementasi ada di:
 - [x] Task 4: Add timer, randomization, and audio/video question support
 - [x] Task 5: Enforce secure exam runtime on Android
 - [x] Task 6: Enforce camera required + camera disabled detection
-- [ ] Task 7: Build warning delivery end-to-end + history
+- [x] Task 7: Build warning delivery end-to-end + history
 - [ ] Task 8: Complete camera streaming runtime + admin stream view
 - [ ] Task 9: Complete admin core modules live (CRUD/import/jadwal/KKM/export/RBAC)
 - [ ] Task 10: Enforce session invalidation + multi-device login policy
@@ -182,7 +182,7 @@ Detail implementasi ada di:
 - [x] Task 4 commit: `phase-5: add timer randomization and media question support` (`0314d4e`)
 - [x] Task 5 commit: `phase-5: enforce android secure exam runtime` (`5890ae0`)
 - [x] Task 6 commit: `phase-5: enforce camera required and disabled detection` (`d5d4168`)
-- [ ] Task 7 commit: `...`
+- [ ] Task 7 commit: `phase-5: complete warning delivery and history`
 - [ ] Task 8 commit: `...`
 - [ ] Task 9 commit: `...`
 - [ ] Task 10 commit: `...`

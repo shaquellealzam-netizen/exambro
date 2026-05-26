@@ -7,3 +7,11 @@ export const monitoringEvents = [
   'warning_acknowledged',
   'exam_submitted',
 ]
+
+export function createWarningPayload(studentId: string, message: string) {
+  return {
+    studentId,
+    message,
+    type: 'warning_sent',
+  }
+}
