@@ -186,7 +186,7 @@ Detail implementasi ada di:
 - [x] Task 8 commit: `phase-5: complete camera streaming runtime and admin stream view` (`0c4ae8c`)
 - [x] Task 9 commit: `phase-5: complete admin core modules live` (`dbd04e5`)
 - [x] Task 10 commit: `phase-5: enforce session invalidation and multi-device policy` (`7302373`)
-- [ ] Task 11 commit: `phase-5: complete realtime websocket event pipeline`
+- [x] Task 11 commit: `phase-5: complete realtime websocket event pipeline` (`e07b68f`)
 - [ ] Task 12 commit: `...`
 - [ ] Task 13 commit: `...`
 - [ ] Task 14 commit: `...`
