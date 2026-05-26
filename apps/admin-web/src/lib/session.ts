@@ -7,3 +7,10 @@ export function getDefaultAdminRoute() {
 export function isSupabaseConfigured() {
   return hasSupabaseEnv()
 }
+
+export function buildSessionPolicyPayload(userId: string, reason: 'exam_completed' | 'multi_device_conflict') {
+  return {
+    userId,
+    reason,
+  }
+}

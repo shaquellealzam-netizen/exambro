@@ -9,5 +9,9 @@ Deno.serve(async (request) => {
     userId: body.userId,
     authenticated: true,
     authMode: 'live',
+    sessionPolicy: {
+      logoutOnExamComplete: true,
+      multiDeviceProtection: true,
+    },
   })
 })

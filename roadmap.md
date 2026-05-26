@@ -102,7 +102,7 @@ Detail implementasi ada di:
 - [x] Task 7: Build warning delivery end-to-end + history
 - [x] Task 8: Complete camera streaming runtime + admin stream view
 - [x] Task 9: Complete admin core modules live (CRUD/import/jadwal/KKM/export/RBAC)
-- [ ] Task 10: Enforce session invalidation + multi-device login policy
+- [x] Task 10: Enforce session invalidation + multi-device login policy
 - [ ] Task 11: Complete Supabase Realtime/WebSocket event pipeline
 - [ ] Task 12: Complete grading live path (auto + manual essay + formula adjustment + result)
 - [ ] Task 13: Integrate media server (LiveKit default) + stream session mapping
@@ -185,7 +185,7 @@ Detail implementasi ada di:
 - [x] Task 7 commit: `phase-5: complete warning delivery and history` (`b71d620`)
 - [x] Task 8 commit: `phase-5: complete camera streaming runtime and admin stream view` (`0c4ae8c`)
 - [x] Task 9 commit: `phase-5: complete admin core modules live` (`dbd04e5`)
-- [ ] Task 10 commit: `...`
+- [ ] Task 10 commit: `phase-5: enforce session invalidation and multi-device policy`
 - [ ] Task 11 commit: `...`
 - [ ] Task 12 commit: `...`
 - [ ] Task 13 commit: `...`
