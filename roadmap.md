@@ -101,7 +101,7 @@ Detail implementasi ada di:
 - [x] Task 0: Lock PRD audit baseline
 - [x] Task 1: Complete live auth for admin web
 - [x] Task 2: Complete live auth for student Android
-- [ ] Task 3: Complete live exam runtime core
+- [x] Task 3: Complete live exam runtime core
 - [ ] Task 4: Add timer, randomization, and audio/video question support
 - [ ] Task 5: Enforce secure exam runtime on Android
 - [ ] Task 6: Enforce camera required + camera disabled detection
@@ -188,7 +188,7 @@ Detail implementasi ada di:
 - [x] Task 0 commit: `phase-5: lock prd audit baseline` (`bfffc23`)
 - [x] Task 1 commit: `phase-5: complete live auth for admin web` (`9779a04`)
 - [x] Task 2 commit: `phase-5: complete live auth for student android` (`8bdb02a`)
-- [ ] Task 3 commit: `...`
+- [ ] Task 3 commit: `phase-5: complete live exam runtime core`
 - [ ] Task 4 commit: `...`
 - [ ] Task 5 commit: `...`
 - [ ] Task 6 commit: `...`
