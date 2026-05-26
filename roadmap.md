@@ -14,7 +14,7 @@ Detail implementasi ada di:
 - Jangan lanjut ke phase berikutnya sebelum gate phase aktif terpenuhi.
 - Centang checklist hanya jika output/verifikasi item sudah lengkap.
 - Phase 0–4 adalah **foundation track** yang sudah selesai.
-- Phase 5 adalah **PRD-complete full-stack finalization track** untuk menutup seluruh gap live end-to-end sesuai `PRD.md`.
+- Phase 5 adalah **PRD-complete full-stack finalization track**.
 
 ---
 
@@ -75,9 +75,6 @@ Detail implementasi ada di:
 - [x] Flow token ujian punya boundary wiring yang siap diarahkan ke live mode
 - [x] Mock-to-live switching marker tersedia pada flow utama
 
-### Catatan
-- Phase 3 complete pada level **runtime-ready live wiring foundation**.
-
 ---
 
 ## Phase 4 — Hardening, UAT, and Release Readiness
@@ -90,9 +87,6 @@ Detail implementasi ada di:
 - [x] Checklist pilot tersedia dan terisi
 - [x] Isu kritis tertutup untuk pilot
 
-### Catatan
-- Phase 4 complete pada level checklist/readiness artifacts.
-
 ---
 
 ## Phase 5 — PRD-Complete Full-Stack Finalization
@@ -102,7 +96,7 @@ Detail implementasi ada di:
 - [x] Task 1: Complete live auth for admin web
 - [x] Task 2: Complete live auth for student Android
 - [x] Task 3: Complete live exam runtime core
-- [ ] Task 4: Add timer, randomization, and audio/video question support
+- [x] Task 4: Add timer, randomization, and audio/video question support
 - [ ] Task 5: Enforce secure exam runtime on Android
 - [ ] Task 6: Enforce camera required + camera disabled detection
 - [ ] Task 7: Build warning delivery end-to-end + history
@@ -133,10 +127,6 @@ Detail implementasi ada di:
 - [ ] Secure exam enforcement Android tervalidasi pada device/runtime target
 - [ ] NFR minimum punya evidence (`crash`, `submit`, `load`, `warning latency`, `camera delay`, `concurrency`)
 - [ ] Rollout readiness tersedia untuk internal test, simulasi 100 siswa, pilot, multi-school beta, dan public release gate
-
-### Catatan
-- Phase 5 adalah tracker utama untuk status “benar-benar selesai sesuai PRD”.
-- Sebelum semua task/gate Phase 5 selesai, sistem belum boleh diklaim **PRD-complete production/live**.
 
 ---
 
@@ -216,5 +206,5 @@ Detail implementasi ada di:
 ---
 
 ## Next immediate execution
-- Mulai Phase 5 Task 3: complete live exam runtime core.
-- Setelah itu eksekusi Task 4–19 berurutan sampai seluruh item PRD tervalidasi.
+- Mulai Phase 5 Task 5: enforce secure exam runtime on Android.
+- Setelah itu eksekusi Task 6–19 berurutan sampai seluruh item PRD tervalidasi.
