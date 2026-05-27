@@ -48,6 +48,9 @@ Latency, warning, submit, dan concurrency measurement harus direfresh pada jalur
 ## Production-Like Drill Baseline
 Production-like drill artifacts sekarang tersedia dan harus dijadikan bukti sebelum metric dipromosikan dari `partial` ke `verified`.
 
+## Lightweight Concurrency Evidence
+Local burst-style concurrency baseline sekarang tersedia. Ini meningkatkan confidence di atas single-run baseline, tetapi belum menggantikan validasi full production-scale.
+
 ## Remaining Actions Before PRD Closure
 1. Jalankan load simulation dan isi metrik latency + concurrency.
 2. Jalankan manual drill camera/warning realtime dan isi delay metrics.

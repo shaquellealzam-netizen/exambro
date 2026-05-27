@@ -31,5 +31,10 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan satu tabel status
 - Raw drill artifact: `artifacts/production-like-drill-results.json`
 - Human drill summary: `artifacts/production-like-drill-results.md`
 
+## Concurrency Evidence Artifacts
+- Command: `npm run measure:concurrency`
+- Raw artifact: `artifacts/concurrency-load-evidence.json`
+- Human summary: `artifacts/concurrency-load-evidence.md`
+
 ## Closure Rule
 Semua metric di tabel ini harus berubah ke `verified` atau punya waiver eksplisit sebelum Task 19 PRD closure.

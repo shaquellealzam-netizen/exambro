@@ -23,5 +23,8 @@ Local KPI harness memberi baseline app-level timing yang repeatable, tapi belum 
 ## Production-Like Drill Note
 Gunakan drill artifacts sebagai bukti perantara sebelum multi-user load simulation penuh.
 
+## Lightweight Concurrency Baseline
+Lihat `artifacts/concurrency-load-evidence.md` untuk baseline burst-style lokal yang menjembatani gap sebelum simulasi multi-user yang lebih berat.
+
 ## Closure Rule
 Dokumen ini harus diisi ulang dengan angka nyata sebelum Task 19 PRD closure.
