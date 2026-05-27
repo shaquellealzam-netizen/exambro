@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "measure:phase5:kpi": "node scripts/measure-phase5-kpi.mjs"
+    "measure:phase5:kpi": "node scripts/measure-phase5-kpi.mjs",
+    "drill:production-like": "node scripts/run-production-like-drill.mjs"
   },
   "devDependencies": {
     "supabase": "^2.101.0"
