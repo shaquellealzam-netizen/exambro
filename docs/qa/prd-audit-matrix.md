@@ -18,6 +18,13 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 ---
 
+## Production-Like Drill Snapshot
+
+- Drill template tersedia
+- Production-like timing runner tersedia
+- Drill artifacts sudah dihasilkan dan dirujuk oleh dokumen QA
+- Closure penuh masih butuh evidence load/concurrency yang lebih luas
+
 ## KPI/NFR Harness Snapshot
 
 - Local baseline harness tersedia via `npm run measure:phase5:kpi`.
