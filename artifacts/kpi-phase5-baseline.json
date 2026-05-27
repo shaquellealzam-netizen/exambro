@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-05-27T12:33:42.342Z",
+  "targets": [
+    "warning_flow",
+    "session_policy",
+    "realtime_event",
+    "event_log"
+  ],
+  "runs": [
+    {
+      "name": "warning_flow",
+      "durationMs": 0.011,
+      "result": {
+        "persisted": true
+      }
+    },
+    {
+      "name": "session_policy",
+      "durationMs": 0.009,
+      "result": {
+        "persisted": true
+      }
+    },
+    {
+      "name": "realtime_event",
+      "durationMs": 0.006,
+      "result": {
+        "persisted": true
+      }
+    },
+    {
+      "name": "event_log",
+      "durationMs": 0.005,
+      "result": {
+        "persisted": true
+      }
+    }
+  ]
+}
