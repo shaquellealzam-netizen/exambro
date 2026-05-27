@@ -105,7 +105,7 @@ Detail implementasi ada di:
 - [x] Task 10: Enforce session invalidation + multi-device login policy
 - [x] Task 11: Complete Supabase Realtime/WebSocket event pipeline
 - [x] Task 12: Complete grading live path (auto + manual essay + formula adjustment + result)
-- [ ] Task 13: Integrate media server (LiveKit default) + stream session mapping
+- [x] Task 13: Integrate media server (LiveKit default) + stream session mapping
 - [ ] Task 14: Implement analytics & activity logging events from PRD
 - [ ] Task 15: Edge case reliability matrix execution
 - [ ] Task 16: NFR validation (performance, latency, Android support, HTTPS, scaling)
@@ -188,7 +188,7 @@ Detail implementasi ada di:
 - [x] Task 10 commit: `phase-5: enforce session invalidation and multi-device policy` (`7302373`)
 - [x] Task 11 commit: `phase-5: complete realtime websocket event pipeline` (`e07b68f`)
 - [x] Task 12 commit: `phase-5: complete grading live path including manual essay` (`24e9ae2`)
-- [ ] Task 13 commit: `...`
+- [ ] Task 13 commit: `phase-5: integrate livekit media session mapping`
 - [ ] Task 14 commit: `...`
 - [ ] Task 15 commit: `...`
 - [ ] Task 16 commit: `...`

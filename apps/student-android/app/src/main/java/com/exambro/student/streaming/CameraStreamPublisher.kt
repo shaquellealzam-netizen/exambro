@@ -12,4 +12,8 @@ class CameraStreamPublisher {
     }
 
     fun state(): String = currentState
+
+    fun roomId(examId: String): String = "room-$examId"
+
+    fun tokenMode(): String = "livekit-live"
 }
