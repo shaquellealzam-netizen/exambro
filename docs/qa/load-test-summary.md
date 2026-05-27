@@ -20,5 +20,8 @@ Belum ada hasil load test final yang bisa dipakai untuk menandai target PRD `100
 ## Baseline Harness Note
 Local KPI harness memberi baseline app-level timing yang repeatable, tapi belum menggantikan multi-user load simulation.
 
+## Production-Like Drill Note
+Gunakan drill artifacts sebagai bukti perantara sebelum multi-user load simulation penuh.
+
 ## Closure Rule
 Dokumen ini harus diisi ulang dengan angka nyata sebelum Task 19 PRD closure.

@@ -26,5 +26,10 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan satu tabel status
 - `warning_flow`, `session_policy`, `realtime_event`, dan `event_log` sekarang punya baseline lokal yang repeatable.
 - Angka ini masih level `partial`, belum cukup untuk menutup klaim production-grade latency atau concurrency.
 
+## Production-Like Drill Artifacts
+- Command: `npm run drill:production-like`
+- Raw drill artifact: `artifacts/production-like-drill-results.json`
+- Human drill summary: `artifacts/production-like-drill-results.md`
+
 ## Closure Rule
 Semua metric di tabel ini harus berubah ke `verified` atau punya waiver eksplisit sebelum Task 19 PRD closure.

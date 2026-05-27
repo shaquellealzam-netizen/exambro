@@ -27,6 +27,9 @@ Manual drills berikut harus dijalankan ulang pada boundary yang sudah persistenc
 - video soal gagal load
 - app crash / restart
 
+## Production-Like Drill Link
+Lihat `artifacts/production-like-drill-results.md` untuk snapshot drill terbaru.
+
 ## Closure Criteria
 
 Semua row harus menjadi `verified` sebelum Task 19 closure PRD-complete.

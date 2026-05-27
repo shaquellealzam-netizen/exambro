@@ -45,6 +45,9 @@ Dokumen ini mencatat status validasi NFR sesuai PRD untuk phase 5.
 ## Re-run Note After Persistence Hardening
 Latency, warning, submit, dan concurrency measurement harus direfresh pada jalur yang sekarang sudah persistence-backed.
 
+## Production-Like Drill Baseline
+Production-like drill artifacts sekarang tersedia dan harus dijadikan bukti sebelum metric dipromosikan dari `partial` ke `verified`.
+
 ## Remaining Actions Before PRD Closure
 1. Jalankan load simulation dan isi metrik latency + concurrency.
 2. Jalankan manual drill camera/warning realtime dan isi delay metrics.
