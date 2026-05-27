@@ -187,7 +187,7 @@ Detail implementasi ada di:
 - [x] Task 9 commit: `phase-5: complete admin core modules live` (`dbd04e5`)
 - [x] Task 10 commit: `phase-5: enforce session invalidation and multi-device policy` (`7302373`)
 - [x] Task 11 commit: `phase-5: complete realtime websocket event pipeline` (`e07b68f`)
-- [ ] Task 12 commit: `phase-5: complete grading live path including manual essay`
+- [x] Task 12 commit: `phase-5: complete grading live path including manual essay` (`24e9ae2`)
 - [ ] Task 13 commit: `...`
 - [ ] Task 14 commit: `...`
 - [ ] Task 15 commit: `...`
