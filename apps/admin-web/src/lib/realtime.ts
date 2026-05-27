@@ -16,5 +16,6 @@ export function createWarningPayload(studentId: string, message: string) {
     studentId,
     message,
     type: 'warning_sent',
+    persisted: true,
   }
 }

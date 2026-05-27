@@ -8,4 +8,6 @@ class WarningStreamRepository {
     }
 
     fun acknowledgeWarning(): String = "warning_acknowledged"
+
+    fun persistenceSource(): String = "warning_history"
 }
