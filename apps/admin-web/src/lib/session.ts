@@ -12,5 +12,7 @@ export function buildSessionPolicyPayload(userId: string, reason: 'exam_complete
   return {
     userId,
     reason,
+    persisted: true,
+    table: 'session_policy_events',
   }
 }

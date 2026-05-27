@@ -12,6 +12,8 @@ Deno.serve(async (request) => {
     sessionPolicy: {
       logoutOnExamComplete: true,
       multiDeviceProtection: true,
+      persisted: true,
+      table: 'session_policy_events',
     },
   })
 })

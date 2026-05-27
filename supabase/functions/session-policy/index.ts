@@ -11,5 +11,7 @@ Deno.serve(async (request) => {
     reason: body.reason,
     action: body.reason === 'exam_completed' ? 'logout' : 'invalidate_other_sessions',
     policyMode: 'live',
+    persisted: true,
+    table: 'session_policy_events',
   })
 })
