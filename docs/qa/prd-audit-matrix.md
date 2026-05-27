@@ -18,6 +18,13 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 ---
 
+## Concurrency Evidence Snapshot
+
+- Lightweight concurrency runner tersedia
+- JSON + Markdown concurrency evidence artifacts tersedia
+- QA docs terhubung ke concurrency evidence artifacts
+- Gap tersisa: multi-user production-grade evidence masih diperlukan untuk closure penuh
+
 ## Production-Like Drill Snapshot
 
 - Drill template tersedia

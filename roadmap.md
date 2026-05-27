@@ -208,6 +208,6 @@ Detail implementasi ada di:
 ## Next immediate execution
 - KPI/NFR baseline harness tersedia melalui `npm run measure:phase5:kpi`.
 - Production-like drill runner tersedia melalui `npm run drill:production-like`.
-- Next best step adalah broader concurrency/load evidence dan promosi metric dari `partial` ke `verified`.
-- Tutup blocker `manual-drill-pending` di `docs/qa/edge-case-matrix.md`.
+- Lightweight concurrency evidence tersedia melalui `npm run measure:concurrency`.
+- Next best step adalah promosi metric yang sudah cukup evidence dari `partial` ke `verified`, lalu tutup sisa blocker `manual-drill-pending`.
 - Setelah semua blocker tertutup, barulah ubah status PRD closure menjadi penuh.
