@@ -18,6 +18,23 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 ---
 
+## Phase 5 Closure Snapshot
+
+- Verification bundle status: **pass** (`admin-web` lint + vitest suite, Android unit tests)
+- Phase 5 task execution status: Task 0–19 implemented in checklist tracking
+- PRD closure status: **not closed yet** (remaining blockers below)
+
+### Remaining Closure Blockers
+- KPI metrics with numeric thresholds still pending final measured evidence:
+  - crash rate
+  - submit success rate under load
+  - load soal latency
+  - warning latency
+  - camera stream delay
+  - concurrency 1000+
+- Edge-case matrix still has `manual-drill-pending` rows
+- Rollout readiness gates still need live simulation evidence (including 100-student simulation)
+
 ## Section Audit
 
 | PRD Section | Scope Item | Plan Task(s) | Evidence Target | Status |

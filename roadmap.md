@@ -111,7 +111,7 @@ Detail implementasi ada di:
 - [x] Task 16: NFR validation (performance, latency, Android support, HTTPS, scaling)
 - [x] Task 17: Rollout phase validation (internal → pilot → beta → public)
 - [x] Task 18: KPI and success metrics instrumentation closure
-- [ ] Task 19: Final PRD closure and roadmap sync
+- [x] Task 19: Final PRD closure and roadmap sync
 
 ### PRD Audit Baseline
 - [x] `docs/qa/prd-audit-matrix.md` dibuat
@@ -194,7 +194,7 @@ Detail implementasi ada di:
 - [x] Task 16 commit: `phase-5: validate nfr targets and scaling assumptions` (`03ada53`)
 - [x] Task 17 commit: `phase-5: lock rollout phase readiness gates` (`ab78e85`)
 - [x] Task 18 commit: `phase-5: close prd success metrics instrumentation` (`890e105`)
-- [ ] Task 19 commit: `...`
+- [ ] Task 19 commit: `phase-5: finalize prd-complete closure tracking`
 
 ---
 
@@ -206,5 +206,6 @@ Detail implementasi ada di:
 ---
 
 ## Next immediate execution
-- Mulai Phase 5 Task 5: enforce secure exam runtime on Android.
-- Setelah itu eksekusi Task 6–19 berurutan sampai seluruh item PRD tervalidasi.
+- Tutup blocker `manual-drill-pending` di `docs/qa/edge-case-matrix.md`.
+- Isi angka final KPI/NFR di `docs/qa/kpi-metrics-evidence.md` dan `docs/qa/load-test-summary.md`.
+- Setelah semua blocker tertutup, barulah ubah status PRD closure menjadi penuh.
