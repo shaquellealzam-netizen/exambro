@@ -18,6 +18,13 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 ---
 
+## Remaining Live-Only Blockers
+
+- Internet drop drill pack tersedia
+- Device restart drill pack tersedia
+- App crash drill pack tersedia
+- Full PRD closure masih bergantung pada evidence operator dari tiga drill ini
+
 ## Concurrency Evidence Snapshot
 
 - Lightweight concurrency runner tersedia

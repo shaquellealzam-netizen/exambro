@@ -209,6 +209,7 @@ Detail implementasi ada di:
 - KPI/NFR baseline harness tersedia melalui `npm run measure:phase5:kpi`.
 - Production-like drill runner tersedia melalui `npm run drill:production-like`.
 - Lightweight concurrency evidence tersedia melalui `npm run measure:concurrency`.
+- Manual drill closure pack tersedia di `docs/qa/manual-drill-closure-pack.md`.
 - Metric `load soal`, `warning latency`, `camera delay`, dan `concurrent users` sudah naik ke `partial`.
-- Blocker terbesar tersisa: `crash rate`, `horizontal scaling`, dan edge-case `manual-drill-pending` yang belum punya live drill (`internet terputus`, `device restart`, `app crash`).
+- Blocker terbesar tersisa: `crash rate`, `horizontal scaling`, dan live evidence untuk `internet terputus`, `device restart`, `app crash`.
 - Setelah blocker tersisa tertutup, barulah ubah status PRD closure menjadi penuh.

@@ -31,6 +31,10 @@ Manual drills berikut harus dijalankan ulang pada boundary yang sudah persistenc
 ## Production-Like Drill Link
 Lihat `artifacts/production-like-drill-results.md` untuk snapshot drill terbaru.
 
+## Manual Drill Closure Pack
+- Operator pack: `docs/qa/manual-drill-closure-pack.md`
+- Remaining live-only blockers harus ditutup memakai pack ini sebelum promosi ke `verified`.
+
 ## Closure Criteria
 
 Semua row harus menjadi `verified` sebelum Task 19 closure PRD-complete.
