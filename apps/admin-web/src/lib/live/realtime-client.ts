@@ -7,5 +7,7 @@ export function buildRealtimeEventPayload(type: string, actorId: string) {
     type,
     actorId,
     createdAt: new Date().toISOString(),
+    persisted: true,
+    table: 'realtime_events',
   }
 }

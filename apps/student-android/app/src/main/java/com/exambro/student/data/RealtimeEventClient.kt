@@ -5,6 +5,8 @@ class RealtimeEventClient {
         return mapOf(
             "type" to eventType,
             "actorId" to actorId,
+            "persisted" to "true",
+            "table" to "realtime_events",
         )
     }
 }
