@@ -106,7 +106,7 @@ Detail implementasi ada di:
 - [x] Task 11: Complete Supabase Realtime/WebSocket event pipeline
 - [x] Task 12: Complete grading live path (auto + manual essay + formula adjustment + result)
 - [x] Task 13: Integrate media server (LiveKit default) + stream session mapping
-- [ ] Task 14: Implement analytics & activity logging events from PRD
+- [x] Task 14: Implement analytics & activity logging events from PRD
 - [ ] Task 15: Edge case reliability matrix execution
 - [ ] Task 16: NFR validation (performance, latency, Android support, HTTPS, scaling)
 - [ ] Task 17: Rollout phase validation (internal → pilot → beta → public)
@@ -189,7 +189,7 @@ Detail implementasi ada di:
 - [x] Task 11 commit: `phase-5: complete realtime websocket event pipeline` (`e07b68f`)
 - [x] Task 12 commit: `phase-5: complete grading live path including manual essay` (`24e9ae2`)
 - [x] Task 13 commit: `phase-5: integrate livekit media session mapping` (`65e1dfd`)
-- [ ] Task 14 commit: `...`
+- [ ] Task 14 commit: `phase-5: implement analytics and activity logging events`
 - [ ] Task 15 commit: `...`
 - [ ] Task 16 commit: `...`
 - [ ] Task 17 commit: `...`
