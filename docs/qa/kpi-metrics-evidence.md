@@ -17,5 +17,14 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan satu tabel status
 - `docs/qa/rollout-readiness.md`
 - `docs/qa/edge-case-matrix.md`
 
+## Phase 5 Baseline Harness
+- Harness command: `npm run measure:phase5:kpi`
+- Raw artifact: `artifacts/kpi-phase5-baseline.json`
+- Human summary: `artifacts/kpi-phase5-summary.md`
+
+## Current Interpretation
+- `warning_flow`, `session_policy`, `realtime_event`, dan `event_log` sekarang punya baseline lokal yang repeatable.
+- Angka ini masih level `partial`, belum cukup untuk menutup klaim production-grade latency atau concurrency.
+
 ## Closure Rule
 Semua metric di tabel ini harus berubah ke `verified` atau punya waiver eksplisit sebelum Task 19 PRD closure.

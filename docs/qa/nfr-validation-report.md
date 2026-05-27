@@ -25,6 +25,22 @@ Dokumen ini mencatat status validasi NFR sesuai PRD untuk phase 5.
 - Android unit test runs phase 5 (auth/session/runtime/security/camera/stream)
 - Supabase function boundaries (auth-session, session-policy, warning-send, event-log, stream-session-token)
 - Edge-case matrix (`docs/qa/edge-case-matrix.md`)
+- KPI harness artifacts (`artifacts/kpi-phase5-baseline.json`, `artifacts/kpi-phase5-summary.md`)
+
+## Baseline Harness Coverage
+- Warning flow baseline tersedia
+- Session policy baseline tersedia
+- Realtime event baseline tersedia
+- Event log baseline tersedia
+- Production-like load dan concurrency evidence masih pending
+- KPI harness artifacts (`artifacts/kpi-phase5-baseline.json`, `artifacts/kpi-phase5-summary.md`)
+
+## Baseline Harness Coverage
+- Warning flow baseline available
+- Session policy baseline available
+- Realtime event baseline available
+- Event log baseline available
+- Production-like load and concurrency evidence still pending
 
 ## Re-run Note After Persistence Hardening
 Latency, warning, submit, dan concurrency measurement harus direfresh pada jalur yang sekarang sudah persistence-backed.
