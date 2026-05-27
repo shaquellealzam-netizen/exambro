@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-05-27T14:58:56.733Z",
+  "targets": [
+    "warning_flow_load",
+    "session_policy_load",
+    "realtime_event_load",
+    "event_log_load"
+  ],
+  "runs": [
+    {
+      "target": "warning_flow_load",
+      "totalRequests": 10,
+      "successCount": 10,
+      "failureCount": 0,
+      "averageMs": 0.002,
+      "p95Ms": 0.01
+    },
+    {
+      "target": "session_policy_load",
+      "totalRequests": 10,
+      "successCount": 10,
+      "failureCount": 0,
+      "averageMs": 0.002,
+      "p95Ms": 0.009
+    },
+    {
+      "target": "realtime_event_load",
+      "totalRequests": 10,
+      "successCount": 10,
+      "failureCount": 0,
+      "averageMs": 0.001,
+      "p95Ms": 0.004
+    },
+    {
+      "target": "event_log_load",
+      "totalRequests": 10,
+      "successCount": 10,
+      "failureCount": 0,
+      "averageMs": 0.001,
+      "p95Ms": 0.01
+    }
+  ]
+}
