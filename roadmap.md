@@ -110,7 +110,7 @@ Detail implementasi ada di:
 - [x] Task 15: Edge case reliability matrix execution
 - [x] Task 16: NFR validation (performance, latency, Android support, HTTPS, scaling)
 - [x] Task 17: Rollout phase validation (internal → pilot → beta → public)
-- [ ] Task 18: KPI and success metrics instrumentation closure
+- [x] Task 18: KPI and success metrics instrumentation closure
 - [ ] Task 19: Final PRD closure and roadmap sync
 
 ### PRD Audit Baseline
@@ -193,7 +193,7 @@ Detail implementasi ada di:
 - [x] Task 15 commit: `phase-5: execute edge-case reliability matrix` (`a0df3d8`)
 - [x] Task 16 commit: `phase-5: validate nfr targets and scaling assumptions` (`03ada53`)
 - [x] Task 17 commit: `phase-5: lock rollout phase readiness gates` (`ab78e85`)
-- [ ] Task 18 commit: `...`
+- [ ] Task 18 commit: `phase-5: close prd success metrics instrumentation`
 - [ ] Task 19 commit: `...`
 
 ---

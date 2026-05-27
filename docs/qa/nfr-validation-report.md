@@ -31,3 +31,4 @@ Dokumen ini mencatat status validasi NFR sesuai PRD untuk phase 5.
 2. Jalankan manual drill camera/warning realtime dan isi delay metrics.
 3. Finalisasi device matrix Android 8+.
 4. Tutup checklist HTTPS/stream security hardening.
+5. Sinkronkan status akhir ke `docs/qa/kpi-metrics-evidence.md`.
