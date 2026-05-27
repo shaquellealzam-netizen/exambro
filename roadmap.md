@@ -209,5 +209,6 @@ Detail implementasi ada di:
 - KPI/NFR baseline harness tersedia melalui `npm run measure:phase5:kpi`.
 - Production-like drill runner tersedia melalui `npm run drill:production-like`.
 - Lightweight concurrency evidence tersedia melalui `npm run measure:concurrency`.
-- Next best step adalah promosi metric yang sudah cukup evidence dari `partial` ke `verified`, lalu tutup sisa blocker `manual-drill-pending`.
-- Setelah semua blocker tertutup, barulah ubah status PRD closure menjadi penuh.
+- Metric `load soal`, `warning latency`, `camera delay`, dan `concurrent users` sudah naik ke `partial`.
+- Blocker terbesar tersisa: `crash rate`, `horizontal scaling`, dan edge-case `manual-drill-pending`.
+- Setelah blocker tersisa tertutup, barulah ubah status PRD closure menjadi penuh.

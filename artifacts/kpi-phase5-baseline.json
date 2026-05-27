@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-27T12:50:28.019Z",
+  "generatedAt": "2026-05-27T15:48:50.863Z",
   "targets": [
     "warning_flow",
     "session_policy",
@@ -16,21 +16,21 @@
     },
     {
       "name": "session_policy",
-      "durationMs": 0.008,
+      "durationMs": 0.009,
       "result": {
         "persisted": true
       }
     },
     {
       "name": "realtime_event",
-      "durationMs": 0.005,
+      "durationMs": 0.006,
       "result": {
         "persisted": true
       }
     },
     {
       "name": "event_log",
-      "durationMs": 0.004,
+      "durationMs": 0.005,
       "result": {
         "persisted": true
       }

@@ -6,10 +6,10 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan satu tabel status
 |---|---|---|---|
 | Crash rate | < 1% | pending | Belum ada telemetry crash-rate final |
 | Submit success rate | > 99% | partial | Runtime submit boundary ada; belum ada angka load-run final |
-| Load soal | < 2 detik | pending | Belum ada hasil benchmark final |
-| Warning latency | < 2 detik | pending | Warning flow aktif; latency final belum diukur |
-| Camera stream delay | < 3 detik | pending | Stream path aktif; delay final belum diukur |
-| Concurrent users | 1000+ | pending | Load test concurrency final belum dijalankan |
+| Load soal | < 2 detik | partial | Baseline + production-like drill tersedia, belum production-grade benchmark final |
+| Warning latency | < 2 detik | partial | Baseline + production-like drill tersedia, belum final latency under real load |
+| Camera stream delay | < 3 detik | partial | Camera/session mapping drill pass, tapi delay stream real belum terukur penuh |
+| Concurrent users | 1000+ | partial | Lightweight concurrency evidence tersedia, belum simulasi produksi multi-user final |
 
 ## Evidence Sources
 - `docs/qa/nfr-validation-report.md`

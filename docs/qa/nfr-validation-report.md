@@ -10,11 +10,11 @@ Dokumen ini mencatat status validasi NFR sesuai PRD untuk phase 5.
 | NFR Area | Target PRD | Status | Evidence |
 |---|---|---|---|
 | Submit success rate | > 99% | partial | Boundary autosave/submit dan test runtime sudah ada; belum ada hasil load simulation final |
-| Load soal latency | < 2 detik | pending | Belum ada hasil benchmark latency final |
-| Warning latency | < 2 detik | pending | Flow warning hidup, tapi metrik latency realtime belum diukur final |
-| Camera delay | < 3 detik | pending | Stream boundary dan room mapping sudah ada; metrik delay belum diukur final |
+| Load soal latency | < 2 detik | partial | Baseline + production-like drill tersedia, belum benchmark production final |
+| Warning latency | < 2 detik | partial | Baseline + production-like drill tersedia, belum final under real load |
+| Camera delay | < 3 detik | partial | Camera/session drill ada, tapi delay stream nyata belum terukur final |
 | Crash rate | < 1% | pending | Belum ada crash-stat dari drill/runtime telemetry |
-| Concurrent users | 1000+ | pending | Belum ada load test concurrency final |
+| Concurrent users | 1000+ | partial | Lightweight concurrency evidence tersedia, belum simulasi produksi multi-user final |
 | Android support | Android 8+ | partial | Build/test Android pass; device matrix Android 8+ belum ditutup |
 | HTTPS mandatory | HTTPS | partial | Supabase endpoints menggunakan HTTPS; belum ada checklist hard-assert seluruh endpoint |
 | Stream security | secure transport | partial | LiveKit mapping dan token boundary ada; checklist hardening belum ditutup |
