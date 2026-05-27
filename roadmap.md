@@ -191,7 +191,7 @@ Detail implementasi ada di:
 - [x] Task 13 commit: `phase-5: integrate livekit media session mapping` (`65e1dfd`)
 - [x] Task 14 commit: `phase-5: implement analytics and activity logging events` (`2f58fee`)
 - [x] Task 15 commit: `phase-5: execute edge-case reliability matrix` (`a0df3d8`)
-- [ ] Task 16 commit: `phase-5: validate nfr targets and scaling assumptions`
+- [x] Task 16 commit: `phase-5: validate nfr targets and scaling assumptions` (`03ada53`)
 - [ ] Task 17 commit: `...`
 - [ ] Task 18 commit: `...`
 - [ ] Task 19 commit: `...`
