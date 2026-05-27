@@ -11,5 +11,7 @@ Deno.serve(async (request) => {
     message: body.message,
     status: 'sent',
     event: 'warning_sent',
+    persisted: true,
+    table: 'warning_history',
   })
 })
