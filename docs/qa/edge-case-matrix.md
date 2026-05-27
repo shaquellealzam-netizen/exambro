@@ -18,6 +18,15 @@ Status legend:
 | Video soal gagal load | implemented-boundary | `MediaQuestionRenderer` punya fallback `media-unavailable` | Drill manual dengan URL media invalid |
 | Server overload | manual-drill-pending | Belum ada hasil load/stress test terbaru pada phase 5 | Jalankan load test dan isi hasil di NFR report |
 
+## Re-run Note After Persistence Hardening
+
+Manual drills berikut harus dijalankan ulang pada boundary yang sudah persistence-backed:
+- internet terputus
+- kamera mati / permission ditolak
+- peringatan gagal terkirim
+- video soal gagal load
+- app crash / restart
+
 ## Closure Criteria
 
 Semua row harus menjadi `verified` sebelum Task 19 closure PRD-complete.

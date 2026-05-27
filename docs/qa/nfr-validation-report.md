@@ -26,9 +26,13 @@ Dokumen ini mencatat status validasi NFR sesuai PRD untuk phase 5.
 - Supabase function boundaries (auth-session, session-policy, warning-send, event-log, stream-session-token)
 - Edge-case matrix (`docs/qa/edge-case-matrix.md`)
 
+## Re-run Note After Persistence Hardening
+Latency, warning, submit, dan concurrency measurement harus direfresh pada jalur yang sekarang sudah persistence-backed.
+
 ## Remaining Actions Before PRD Closure
 1. Jalankan load simulation dan isi metrik latency + concurrency.
 2. Jalankan manual drill camera/warning realtime dan isi delay metrics.
 3. Finalisasi device matrix Android 8+.
 4. Tutup checklist HTTPS/stream security hardening.
 5. Sinkronkan status akhir ke `docs/qa/kpi-metrics-evidence.md`.
+6. Ulangi measurement untuk boundary warning/session/realtime/event-log yang baru dihardening.

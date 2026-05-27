@@ -18,6 +18,13 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 ---
 
+## Live Persistence Hardening Snapshot
+
+- Warning persistence contract hardened (`warning-send` + warning payload marker)
+- Session policy persistence contract hardened (`auth-session`/`session-policy` markers)
+- Realtime event persistence anchor hardened (`realtime_events` marker)
+- Event log persistence contract hardened (`event_logs` marker)
+
 ## Phase 5 Closure Snapshot
 
 - Verification bundle status: **pass** (`admin-web` lint + vitest suite, Android unit tests)
