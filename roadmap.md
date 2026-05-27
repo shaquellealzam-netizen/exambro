@@ -108,7 +108,7 @@ Detail implementasi ada di:
 - [x] Task 13: Integrate media server (LiveKit default) + stream session mapping
 - [x] Task 14: Implement analytics & activity logging events from PRD
 - [x] Task 15: Edge case reliability matrix execution
-- [ ] Task 16: NFR validation (performance, latency, Android support, HTTPS, scaling)
+- [x] Task 16: NFR validation (performance, latency, Android support, HTTPS, scaling)
 - [ ] Task 17: Rollout phase validation (internal → pilot → beta → public)
 - [ ] Task 18: KPI and success metrics instrumentation closure
 - [ ] Task 19: Final PRD closure and roadmap sync
@@ -191,7 +191,7 @@ Detail implementasi ada di:
 - [x] Task 13 commit: `phase-5: integrate livekit media session mapping` (`65e1dfd`)
 - [x] Task 14 commit: `phase-5: implement analytics and activity logging events` (`2f58fee`)
 - [x] Task 15 commit: `phase-5: execute edge-case reliability matrix` (`a0df3d8`)
-- [ ] Task 16 commit: `...`
+- [ ] Task 16 commit: `phase-5: validate nfr targets and scaling assumptions`
 - [ ] Task 17 commit: `...`
 - [ ] Task 18 commit: `...`
 - [ ] Task 19 commit: `...`
