@@ -12,5 +12,9 @@ Deno.serve(async (request) => {
     body.originalScore + (body.kkm - body.classAverage) * body.adjustmentWeight,
   )
 
-  return Response.json({ adjustedScore: adjusted })
+  return Response.json({
+    adjustedScore: adjusted,
+    cappedAt100: adjusted >= 100,
+    auditEvent: 'score_adjusted',
+  })
 })

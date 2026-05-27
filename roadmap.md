@@ -104,7 +104,7 @@ Detail implementasi ada di:
 - [x] Task 9: Complete admin core modules live (CRUD/import/jadwal/KKM/export/RBAC)
 - [x] Task 10: Enforce session invalidation + multi-device login policy
 - [x] Task 11: Complete Supabase Realtime/WebSocket event pipeline
-- [ ] Task 12: Complete grading live path (auto + manual essay + formula adjustment + result)
+- [x] Task 12: Complete grading live path (auto + manual essay + formula adjustment + result)
 - [ ] Task 13: Integrate media server (LiveKit default) + stream session mapping
 - [ ] Task 14: Implement analytics & activity logging events from PRD
 - [ ] Task 15: Edge case reliability matrix execution
@@ -187,7 +187,7 @@ Detail implementasi ada di:
 - [x] Task 9 commit: `phase-5: complete admin core modules live` (`dbd04e5`)
 - [x] Task 10 commit: `phase-5: enforce session invalidation and multi-device policy` (`7302373`)
 - [x] Task 11 commit: `phase-5: complete realtime websocket event pipeline` (`e07b68f`)
-- [ ] Task 12 commit: `...`
+- [ ] Task 12 commit: `phase-5: complete grading live path including manual essay`
 - [ ] Task 13 commit: `...`
 - [ ] Task 14 commit: `...`
 - [ ] Task 15 commit: `...`
