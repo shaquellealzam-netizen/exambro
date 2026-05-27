@@ -14,3 +14,4 @@
 ## Event log persistence
 - Event log function must accept these PRD analytics events and persist them in live environments.
 - Event payloads should include actor identity plus created-at timestamp.
+- Event log responses should identify `event_logs` as persistence source.

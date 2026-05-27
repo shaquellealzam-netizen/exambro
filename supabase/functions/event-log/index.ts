@@ -13,5 +13,7 @@ Deno.serve(async (request) => {
     accepted: true,
     mode: 'live',
     createdAt: new Date().toISOString(),
+    persisted: true,
+    table: 'event_logs',
   })
 })
