@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "measure:phase5:kpi": "node scripts/measure-phase5-kpi.mjs"
+  },
+  "devDependencies": {
+    "supabase": "^2.101.0"
+  }
+}
