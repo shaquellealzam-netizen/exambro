@@ -210,5 +210,5 @@ Detail implementasi ada di:
 - Production-like drill runner tersedia melalui `npm run drill:production-like`.
 - Lightweight concurrency evidence tersedia melalui `npm run measure:concurrency`.
 - Metric `load soal`, `warning latency`, `camera delay`, dan `concurrent users` sudah naik ke `partial`.
-- Blocker terbesar tersisa: `crash rate`, `horizontal scaling`, dan edge-case `manual-drill-pending`.
+- Blocker terbesar tersisa: `crash rate`, `horizontal scaling`, dan edge-case `manual-drill-pending` yang belum punya live drill (`internet terputus`, `device restart`, `app crash`).
 - Setelah blocker tersisa tertutup, barulah ubah status PRD closure menjadi penuh.

@@ -4,19 +4,20 @@ Dokumen ini melacak edge-case dari `PRD.md` dan status verifikasi tiap skenario.
 
 Status legend:
 - `implemented-boundary` = behavior boundary sudah ada di code
+- `partial` = sudah ada boundary + baseline/drill evidence, tapi belum cukup untuk `verified`
 - `manual-drill-pending` = perlu drill manual/live runtime
 - `verified` = sudah diverifikasi dengan evidence
 
 | Edge Case | Current Status | Evidence / Notes | Next Action |
 |---|---|---|---|
 | Internet terputus | manual-drill-pending | Belum ada drill runtime terbaru pada phase 5 | Jalankan drill pada student exam runtime live |
-| Kamera mati | implemented-boundary | `CameraRequirementGuard.cameraStateEvent(false)` -> `camera_disabled` | Drill manual untuk transisi saat ujian aktif |
-| Permission kamera ditolak | implemented-boundary | `CameraRequirementGuard.canStartExam(false, true)` -> `false` | Verifikasi di device/emulator nyata |
+| Kamera mati | partial | Boundary camera guard ada + production-like drill pass (`camera_session_mapping_drill`) | Tambah live drill device nyata untuk promosi `verified` |
+| Permission kamera ditolak | partial | Boundary permission reject ada + baseline/drill artifacts tersedia | Verifikasi di device/emulator nyata untuk promosi `verified` |
 | Device restart | manual-drill-pending | Belum ada evidence sesi restore pasca restart | Tambah drill restart saat ujian berjalan |
 | App crash | manual-drill-pending | Belum ada crash-recovery evidence terbaru | Simulasikan crash dan cek behavior session |
-| Peringatan gagal terkirim | implemented-boundary | Warning flow function ada, tapi failure-path belum dibuktikan live | Tambah skenario API failure untuk warning-send |
-| Video soal gagal load | implemented-boundary | `MediaQuestionRenderer` punya fallback `media-unavailable` | Drill manual dengan URL media invalid |
-| Server overload | manual-drill-pending | Belum ada hasil load/stress test terbaru pada phase 5 | Jalankan load test dan isi hasil di NFR report |
+| Peringatan gagal terkirim | partial | Warning boundary + warning/load drill baseline tersedia, failure-path spesifik masih belum live | Tambah skenario API failure untuk promosi `verified` |
+| Video soal gagal load | partial | Fallback `media-unavailable` ada + production-like drill baseline tersedia | Tambah drill manual dengan URL media invalid untuk promosi `verified` |
+| Server overload | partial | Lightweight concurrency artifact tersedia (`measure:concurrency`) | Jalankan load test lebih berat untuk promosi `verified` |
 
 ## Re-run Note After Persistence Hardening
 
