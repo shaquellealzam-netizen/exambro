@@ -189,7 +189,7 @@ Detail implementasi ada di:
 - [x] Task 11 commit: `phase-5: complete realtime websocket event pipeline` (`e07b68f`)
 - [x] Task 12 commit: `phase-5: complete grading live path including manual essay` (`24e9ae2`)
 - [x] Task 13 commit: `phase-5: integrate livekit media session mapping` (`65e1dfd`)
-- [ ] Task 14 commit: `phase-5: implement analytics and activity logging events`
+- [x] Task 14 commit: `phase-5: implement analytics and activity logging events` (`2f58fee`)
 - [ ] Task 15 commit: `...`
 - [ ] Task 16 commit: `...`
 - [ ] Task 17 commit: `...`
