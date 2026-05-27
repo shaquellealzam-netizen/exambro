@@ -18,6 +18,12 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 ---
 
+## KPI/NFR Harness Snapshot
+
+- Local baseline harness tersedia via `npm run measure:phase5:kpi`.
+- Artifact output tersedia di `artifacts/kpi-phase5-baseline.json` dan `artifacts/kpi-phase5-summary.md`.
+- Status metric sekarang bisa dinaikkan ke `partial` saat baseline tersedia, meskipun belum `verified` production-grade.
+
 ## Live Persistence Hardening Snapshot
 
 - Warning persistence contract hardened (`warning-send` + warning payload marker)
