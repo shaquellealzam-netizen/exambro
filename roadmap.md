@@ -192,7 +192,7 @@ Detail implementasi ada di:
 - [x] Task 14 commit: `phase-5: implement analytics and activity logging events` (`2f58fee`)
 - [x] Task 15 commit: `phase-5: execute edge-case reliability matrix` (`a0df3d8`)
 - [x] Task 16 commit: `phase-5: validate nfr targets and scaling assumptions` (`03ada53`)
-- [ ] Task 17 commit: `phase-5: lock rollout phase readiness gates`
+- [x] Task 17 commit: `phase-5: lock rollout phase readiness gates` (`ab78e85`)
 - [ ] Task 18 commit: `...`
 - [ ] Task 19 commit: `...`
 
