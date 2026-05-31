@@ -15,6 +15,8 @@ import androidx.compose.ui.unit.dp
 fun ExamShellScreen(
     examTitle: String,
     sourceMode: String,
+    onSimulateWarning: () -> Unit,
+    onSimulateBackground: () -> Unit,
     onSubmit: () -> Unit,
 ) {
     Column(
@@ -23,6 +25,12 @@ fun ExamShellScreen(
     ) {
         Text(examTitle, style = MaterialTheme.typography.headlineSmall)
         Text("Exam source: $sourceMode")
+        Button(onClick = onSimulateWarning) {
+            Text("Simulasi Warning")
+        }
+        Button(onClick = onSimulateBackground) {
+            Text("Simulasi App Backgrounded")
+        }
         Button(onClick = onSubmit) {
             Text("Submit Ujian")
         }

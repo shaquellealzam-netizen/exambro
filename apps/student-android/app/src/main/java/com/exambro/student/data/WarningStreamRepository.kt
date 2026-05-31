@@ -1,10 +1,29 @@
 package com.exambro.student.data
 
+data class WarningMessage(
+    val text: String,
+    val source: String,
+)
+
 class WarningStreamRepository {
-    fun latestWarning(): String = "Peringatan"
+    private var latest: WarningMessage = WarningMessage(
+        text = "Peringatan",
+        source = "warning_history",
+    )
+
+    fun latestWarning(): String = latest.text
+
+    fun latestWarningMessage(): WarningMessage = latest
 
     fun consumeWarning(payload: String): String {
-        return if (payload.isBlank()) "warning_empty" else "warning_received"
+        if (payload.isBlank()) return "warning_empty"
+        latest = WarningMessage(text = payload, source = persistenceSource())
+        return "warning_received"
+    }
+
+    fun injectAdminWarning(message: String): WarningMessage {
+        latest = WarningMessage(text = message, source = persistenceSource())
+        return latest
     }
 
     fun acknowledgeWarning(): String = "warning_acknowledged"
