@@ -7,7 +7,7 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan status yang jujur
 | Crash rate | < 1% | pending | Belum ada telemetry crash-rate final |
 | Submit success rate | > 99% | verified | `artifacts/simulation-100-students.md` menunjukkan 100/100 submit flow inti berhasil |
 | Load soal | < 2 detik | verified | `artifacts/simulation-100-students.md` menunjukkan avg 612.924 ms, P95 748.222 ms |
-| Warning latency | < 2 detik | partial | `warning-send` + `warning-poll` live smoke pass; baseline/drill tersedia |
+| Warning latency | < 2 detik | verified | `artifacts/warning-latency-evidence.md` menunjukkan average 990.12 ms dan P95 1102.607 ms |
 | Camera stream delay | < 3 detik | partial | camera/session mapping drill pass; delay media-stream nyata belum final |
 | Concurrent users | 1000+ | partial | concurrency baseline ada, belum 1000+ simulation |
 
@@ -26,6 +26,8 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan status yang jujur
 - `artifacts/production-like-drill-results.md`
 - `artifacts/concurrency-load-evidence.md`
 - `artifacts/simulation-100-students.md`
+- `artifacts/warning-latency-evidence.md`
 
 ## Current Verdict
-Dokumen ini cukup untuk menyatakan metric coverage **instrumented and evidenced at baseline level**, tetapi belum cukup untuk mengklaim semua target PRD sebagai final `pass`.
+Dokumen ini sekarang menunjukkan kombinasi metric yang sudah `verified` (submit, load, warning) dan metric yang masih `partial/pending` (camera delay, concurrency 1000+, crash rate).
+Phase 5 belum bisa ditutup total sampai metric `partial/pending` dipromosikan dengan evidence final.

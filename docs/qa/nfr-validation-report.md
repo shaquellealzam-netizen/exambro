@@ -11,7 +11,7 @@ Dokumen ini mencatat status validasi NFR sesuai PRD setelah closure Phase 3 live
 |---|---|---|---|
 | Submit success rate | > 99% | verified | `artifacts/simulation-100-students.md` menunjukkan 100/100 flow submit inti berhasil; rata-rata submit 315.965 ms |
 | Load soal latency | < 2 detik | verified | `artifacts/simulation-100-students.md` menunjukkan avg 612.924 ms dan P95 748.222 ms untuk `load-soal` |
-| Warning latency | < 2 detik | partial | `warning-send` + `warning-poll` live smoke pass; baseline dan drill tersedia; belum ada latency measurement di kondisi multi-user nyata |
+| Warning latency | < 2 detik | verified | `artifacts/warning-latency-evidence.md` menunjukkan average 990.12 ms dan P95 1102.607 ms pada 25 live sessions |
 | Camera delay | < 3 detik | partial | camera/session mapping drill pass; UI/runtime guard ada; delay stream real belum diukur penuh |
 | Crash rate | < 1% | pending | belum ada telemetry crash-rate final |
 | Concurrent users | 1000+ | partial | `artifacts/concurrency-load-evidence.md` tersedia sebagai lightweight baseline; belum 1000+ concurrent production simulation |
@@ -25,6 +25,7 @@ Dokumen ini mencatat status validasi NFR sesuai PRD setelah closure Phase 3 live
 - `artifacts/production-like-drill-results.md`
 - `artifacts/concurrency-load-evidence.md`
 - `artifacts/simulation-100-students.md`
+- `artifacts/warning-latency-evidence.md`
 - live Phase 3 smoke: `auth-session`, `load-soal`, `submit-jawaban`, `warning-send`, `warning-poll`, `event-log`
 - Android unit tests via Gradle
 - Admin web lint + smoke tests via Vitest

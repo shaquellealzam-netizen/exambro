@@ -42,6 +42,17 @@ Sumber: `artifacts/simulation-100-students.md`
 
 - 100/100 simulated students berhasil melalui flow live inti
 
+### 5. Warning Latency Measurement
+Sumber: `artifacts/warning-latency-evidence.md`
+
+| Metric | Value (ms) |
+|---|---:|
+| Average latency | 990.12 |
+| P95 latency | 1102.607 |
+
+- 25/25 live sessions berhasil receive warning lewat path `warning-send -> warning-poll`
+- Target PRD `< 2 detik` **lulus** pada harness ini
+
 ## Interpretation
 - Semua jalur inti sudah menunjukkan **fungsi live berjalan**.
 - Baseline concurrency saat ini cukup untuk hardening confidence, **belum cukup** untuk klaim 1000+ concurrent users.

@@ -61,13 +61,11 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 ### Remaining Closure Blockers
 - KPI metrics with numeric thresholds still pending final measured evidence:
   - crash rate
-  - submit success rate under load
-  - load soal latency
-  - warning latency
   - camera stream delay
   - concurrency 1000+
 - Edge-case matrix still has `manual-drill-pending` rows
-- Rollout readiness gates still need live simulation evidence (including 100-student simulation)
+- Crash/device-restart evidence masih bergantung pada operator drill karena Android belum punya persisted session-recovery telemetry yang cukup untuk promosi otomatis
+- Rollout readiness gates masih butuh sign-off pilot / beta / public meskipun evidence simulasi 100 siswa sudah tersedia
 
 ## Section Audit
 
@@ -95,7 +93,7 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 | 5. Success Metrics | Crash rate <1% | Task 16, 18 | KPI evidence | gap |
 | 5. Success Metrics | Submit >99% | Task 3, 16, 18 | KPI evidence | verified |
 | 5. Success Metrics | Load soal <2 detik | Task 4, 16, 18 | KPI evidence | verified |
-| 5. Success Metrics | Warning latency <2 detik | Task 7, 10, 16, 18 | KPI evidence | gap |
+| 5. Success Metrics | Warning latency <2 detik | Task 7, 10, 16, 18 | KPI evidence | verified |
 | 5. Success Metrics | Camera delay <3 detik | Task 8, 13, 16, 18 | KPI evidence | gap |
 | 5. Success Metrics | 1000+ concurrent users | Task 10, 16, 17, 18 | load/scaling evidence | gap |
 

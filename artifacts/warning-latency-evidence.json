@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-05-31T19:15:21.001Z",
+  "sampleSize": 25,
+  "successCount": 25,
+  "failureCount": 0,
+  "averageLatencyMs": 990.12,
+  "p95LatencyMs": 1102.607,
+  "targetMs": 2000,
+  "pass": true,
+  "failures": []
+}
