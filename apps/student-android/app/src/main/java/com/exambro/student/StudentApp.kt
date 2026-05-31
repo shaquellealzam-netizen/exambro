@@ -1,12 +1,17 @@
 package com.exambro.student
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.exambro.student.data.AnswerAutosaveService
 import com.exambro.student.data.ExamSession
 import com.exambro.student.data.LiveExamRepository
+import com.exambro.student.data.LiveQuestion
 import com.exambro.student.data.RealtimeEventClient
 import com.exambro.student.data.SupabaseSessionRepository
 import com.exambro.student.data.WarningStreamRepository
@@ -15,6 +20,8 @@ import com.exambro.student.ui.AppBackgroundWarningScreen
 import com.exambro.student.ui.CameraPermissionScreen
 import com.exambro.student.ui.ExamShellScreen
 import com.exambro.student.ui.LoginScreen
+import com.exambro.student.ui.QuestionEssayScreen
+import com.exambro.student.ui.QuestionMcqScreen
 import com.exambro.student.ui.ResultScreen
 import com.exambro.student.ui.TokenEntryScreen
 import com.exambro.student.ui.WarningOverlayScreen
@@ -36,9 +43,13 @@ fun ExamBroApp() {
     val warningRepository = remember { WarningStreamRepository() }
     val eventClient = remember { RealtimeEventClient() }
     val secureExamController = remember { SecureExamController() }
+    val autosaveService = remember { AnswerAutosaveService() }
 
     var route by remember { mutableStateOf<AppRoute>(AppRoute.Login) }
     var authError by remember { mutableStateOf<String?>(null) }
+    var autosaveStatus by remember { mutableStateOf("idle") }
+    val questions = remember { mutableStateListOf<LiveQuestion>() }
+    val answers = remember { mutableStateMapOf<String, String>() }
 
     when (val current = route) {
         AppRoute.Login -> {
@@ -74,9 +85,25 @@ fun ExamBroApp() {
         }
 
         is AppRoute.Exam -> {
+            LaunchedEffect(current.session.sessionId) {
+                if (questions.isEmpty()) {
+                    val loaded = liveExamRepository.loadQuestions(
+                        examId = current.session.examId,
+                        sessionId = current.session.sessionId,
+                    )
+                    loaded.onSuccess {
+                        questions.clear()
+                        questions.addAll(it.questions)
+                    }
+                }
+            }
+
+            val currentQuestion = questions.firstOrNull()
+
             ExamShellScreen(
                 examTitle = current.session.examTitle,
                 sourceMode = liveExamRepository.source(),
+                autosaveStatus = autosaveStatus,
                 onSimulateWarning = {
                     val warning = warningRepository.injectAdminWarning("Kembali fokus ke ujian")
                     route = AppRoute.Warning(current.session, warning.text)
@@ -89,8 +116,68 @@ fun ExamBroApp() {
                     }
                 },
                 onSubmit = {
+                    currentQuestion?.let { question ->
+                        val finalAnswer = answers[question.id].orEmpty()
+                        if (finalAnswer.isNotBlank()) {
+                            liveExamRepository.submitAnswer(
+                                sessionId = current.session.sessionId,
+                                questionId = question.id,
+                                answer = finalAnswer,
+                                isFinal = true,
+                            )
+                        }
+                    }
                     secureExamController.disableSecureMode()
                     route = AppRoute.Result(current.session)
+                },
+                questionContent = {
+                    when {
+                        currentQuestion == null -> {
+                            androidx.compose.material3.Text("Belum ada soal live yang dimuat")
+                        }
+
+                        currentQuestion.type == "essay" -> {
+                            QuestionEssayScreen(
+                                question = currentQuestion,
+                                onSaveDraft = { draft ->
+                                    answers[currentQuestion.id] = draft
+                                    autosaveStatus = if (
+                                        autosaveService.autosave(
+                                            repository = liveExamRepository,
+                                            sessionId = current.session.sessionId,
+                                            questionId = currentQuestion.id,
+                                            answer = draft,
+                                        ).getOrDefault(false)
+                                    ) {
+                                        "saved"
+                                    } else {
+                                        "failed"
+                                    }
+                                },
+                            )
+                        }
+
+                        else -> {
+                            QuestionMcqScreen(
+                                question = currentQuestion,
+                                onSelectAnswer = { selected ->
+                                    answers[currentQuestion.id] = selected
+                                    autosaveStatus = if (
+                                        autosaveService.autosave(
+                                            repository = liveExamRepository,
+                                            sessionId = current.session.sessionId,
+                                            questionId = currentQuestion.id,
+                                            answer = selected,
+                                        ).getOrDefault(false)
+                                    ) {
+                                        "saved"
+                                    } else {
+                                        "failed"
+                                    }
+                                },
+                            )
+                        }
+                    }
                 },
             )
         }
@@ -116,7 +203,12 @@ fun ExamBroApp() {
         is AppRoute.Result -> {
             ResultScreen(
                 examTitle = current.session.examTitle,
-                onBackToLogin = { route = AppRoute.Login },
+                onBackToLogin = {
+                    questions.clear()
+                    answers.clear()
+                    autosaveStatus = "idle"
+                    route = AppRoute.Login
+                },
             )
         }
     }

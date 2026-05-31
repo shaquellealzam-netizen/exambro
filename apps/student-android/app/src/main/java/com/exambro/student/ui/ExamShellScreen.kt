@@ -15,9 +15,11 @@ import androidx.compose.ui.unit.dp
 fun ExamShellScreen(
     examTitle: String,
     sourceMode: String,
+    autosaveStatus: String,
     onSimulateWarning: () -> Unit,
     onSimulateBackground: () -> Unit,
     onSubmit: () -> Unit,
+    questionContent: @Composable () -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -25,12 +27,16 @@ fun ExamShellScreen(
     ) {
         Text(examTitle, style = MaterialTheme.typography.headlineSmall)
         Text("Exam source: $sourceMode")
+        Text("Autosave: $autosaveStatus", style = MaterialTheme.typography.bodySmall)
         Button(onClick = onSimulateWarning) {
             Text("Simulasi Warning")
         }
         Button(onClick = onSimulateBackground) {
             Text("Simulasi App Backgrounded")
         }
+
+        questionContent()
+
         Button(onClick = onSubmit) {
             Text("Submit Ujian")
         }
