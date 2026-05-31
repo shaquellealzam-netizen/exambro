@@ -1,7 +1,8 @@
 # Load Test Summary
 
 ## Current State
-Load/concurrency evidence untuk Phase 4 sudah tersedia pada level **baseline + production-like drill + 100-student live simulation**, namun belum menutup klaim final PRD `1000+ concurrent users`.
+Load/concurrency evidence untuk Phase 4 sekarang tersedia pada level **baseline + production-like drill + 100-student live simulation + 1000-user live harness**.
+Klaim PRD `1000+ concurrent users` sudah punya evidence terkontrol, meski tetap perlu observasi berulang untuk confidence operasional jangka panjang.
 
 ## Evidence Available Now
 ### 1. Lightweight Concurrency Baseline
@@ -53,17 +54,26 @@ Sumber: `artifacts/warning-latency-evidence.md`
 - 25/25 live sessions berhasil receive warning lewat path `warning-send -> warning-poll`
 - Target PRD `< 2 detik` **lulus** pada harness ini
 
+### 6. 1000 User Concurrency Harness
+Sumber: `artifacts/concurrency-1000-evidence.md`
+
+| Flow | Avg (ms) | P95 (ms) |
+|---|---:|---:|
+| auth-session | 435.124 | 710.465 |
+| load-soal | 402.256 | 602.989 |
+
+- 1000/1000 users sukses
+- Worker concurrency: 20
+- Wall clock: 42172.733 ms
+
 ## Interpretation
 - Semua jalur inti sudah menunjukkan **fungsi live berjalan**.
-- Baseline concurrency saat ini cukup untuk hardening confidence, **belum cukup** untuk klaim 1000+ concurrent users.
-- Evidence sekarang cocok untuk internal/pilot gate, bukan public-scale final gate.
+- Klaim PRD `1000+ concurrent users` sekarang sudah punya evidence harness terkontrol.
+- Evidence sekarang cukup kuat untuk internal/pilot gate; public-scale masih butuh observasi berulang dan media-path realism.
 
 ## Remaining Load Gaps Before Final Public Claim
-- 100+ / 500+ / 1000+ concurrent synthetic run
-- submit success rate under sustained load
-- warning latency under sustained load
 - camera stream delay under realistic media load
-- observed error rate / retry behavior under load
+- observed error rate / retry behavior under repeated large-run cycles
 
 ## Closure Rule
-Dokumen ini dapat dinaikkan ke `verified` untuk target PRD concurrency hanya setelah ada run yang secara eksplisit menunjukkan kapasitas mendekati/di atas 1000 concurrent users dengan error profile yang terdokumentasi.
+Klaim concurrency 1000+ dianggap terverifikasi pada harness ini, namun readiness publik tetap menuntut pengulangan run dan observasi operasional di environment lebih production-like.

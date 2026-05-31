@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-05-31T19:23:26.463Z",
+  "totalUsers": 1000,
+  "workers": 20,
+  "successCount": 1000,
+  "failureCount": 0,
+  "wallClockMs": 42172.733,
+  "auth": {
+    "averageMs": 435.124,
+    "p95Ms": 710.465
+  },
+  "loadSoal": {
+    "averageMs": 402.256,
+    "p95Ms": 602.989
+  },
+  "sampleFailure": []
+}
