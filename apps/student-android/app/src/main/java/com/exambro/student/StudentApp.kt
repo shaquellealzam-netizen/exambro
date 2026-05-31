@@ -79,10 +79,10 @@ fun ExamBroApp() {
                         if (message.contains("supabase_not_configured")) {
                             route = AppRoute.Recovery(
                                 ResumePointer(
-                                    sessionId = "pending",
-                                    examId = "pending",
+                                    sessionId = "not-configured",
+                                    examId = "not-configured",
                                     studentId = studentId,
-                                    endTimeIso = "unknown",
+                                    endTimeIso = "not-configured",
                                     lastQuestionIndex = 0,
                                 ),
                             )
@@ -218,14 +218,20 @@ fun ExamBroApp() {
         is AppRoute.Recovery -> {
             RecoveryScreen(
                 headline = "Pemulihan Ujian",
-                detail = "Session ${current.pointer.sessionId} terdeteksi. Lanjutkan ujian atau mulai ulang.",
-                primaryLabel = "Lanjut ujian",
+                detail = "Konfigurasi live belum siap. Anda bisa melanjutkan lewat token entry atau mulai ulang dari login.",
+                primaryLabel = "Lanjut ke token",
                 onPrimary = {
+                    authError = null
                     route = AppRoute.TokenEntry
                 },
                 secondaryLabel = "Mulai ulang",
                 onSecondary = {
-                    route = AppRoute.TokenEntry
+                    authError = null
+                    questions.clear()
+                    answers.clear()
+                    autosaveStatus = "idle"
+                    currentQuestionIndex = 0
+                    route = AppRoute.Login
                 },
             )
         }
