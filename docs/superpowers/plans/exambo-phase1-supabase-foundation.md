@@ -35,12 +35,30 @@
 Create `supabase/migrations/001_create_tables.sql`:
 
 ```sql
--- Enable UUID extension
-create extension if not exists "uuid-ossp";
+-- Prefer pgcrypto for portable UUID generation
+create extension if not exists pgcrypto;
+
+-- Helper functions for RLS
+create or replace function is_admin_user()
+returns boolean
+language sql
+stable
+as $$
+  select auth.role() = 'service_role'
+    or coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') in ('admin', 'guru');
+$$;
+
+create or replace function current_student_id()
+returns text
+language sql
+stable
+as $$
+  select nullif(current_setting('app.current_student_id', true), '');
+$$;
 
 -- Exams table
 create table if not exists exams (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   title text not null,
   token text not null unique,
   start_time timestamptz not null,
@@ -55,12 +73,12 @@ create index if not exists exams_token_idx on exams(token);
 
 -- Questions table
 create table if not exists questions (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   exam_id uuid references exams(id) on delete cascade,
   type text not null check (type in ('mcq', 'essay')),
   content text not null,
-  options jsonb, -- array of { key: string, text: string } for MCQ
-  correct_answer text, -- option key for MCQ, or text for essay
+  options jsonb,
+  correct_answer text,
   points integer default 1,
   sort_order integer default 0,
   created_at timestamptz default now()
@@ -70,9 +88,9 @@ create index if not exists questions_exam_id_idx on questions(exam_id);
 
 -- Exam sessions table
 create table if not exists exam_sessions (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   exam_id uuid references exams(id) on delete cascade,
-  student_id text not null, -- device-generated or provided by student
+  student_id text not null,
   token text not null,
   started_at timestamptz default now(),
   submitted_at timestamptz,
@@ -86,10 +104,10 @@ create index if not exists exam_sessions_status_idx on exam_sessions(status);
 
 -- Answers table
 create table if not exists answers (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   session_id uuid references exam_sessions(id) on delete cascade,
   question_id uuid references questions(id) on delete cascade,
-  answer text, -- selected option key for MCQ, text for essay
+  answer text,
   score integer,
   autosaved_at timestamptz default now(),
   submitted_at timestamptz,
@@ -100,10 +118,10 @@ create index if not exists answers_session_id_idx on answers(session_id);
 
 -- Warnings table
 create table if not exists warnings (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   session_id uuid references exam_sessions(id) on delete cascade,
   message text not null,
-  sent_by text not null, -- admin/guru user id
+  sent_by text not null,
   created_at timestamptz default now()
 );
 
@@ -111,9 +129,9 @@ create index if not exists warnings_session_id_idx on warnings(session_id);
 
 -- Event logs table
 create table if not exists event_logs (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   session_id uuid references exam_sessions(id) on delete cascade,
-  event_type text not null, -- e.g. app_switch, camera_toggle, submit
+  event_type text not null,
   payload jsonb,
   created_at timestamptz default now()
 );
@@ -128,51 +146,82 @@ alter table answers enable row level security;
 alter table warnings enable row level security;
 alter table event_logs enable row level security;
 
--- RLS Policies
+-- Exams: only admins/service role read/write directly; students go through Edge Functions
+create policy "Admins can read exams" on exams for select using (is_admin_user());
+create policy "Admins can insert exams" on exams for insert with check (is_admin_user());
+create policy "Admins can update exams" on exams for update using (is_admin_user()) with check (is_admin_user());
+create policy "Admins can delete exams" on exams for delete using (is_admin_user());
 
--- Exams: anyone can read (for token lookup), only admin can write
-create policy "Exams are viewable by everyone" on exams for select using (true);
-create policy "Admins can insert exams" on exams for insert with check (
-  auth.role() = 'authenticated'
+-- Questions: only admins/service role read/write directly; students go through Edge Functions
+create policy "Admins can read questions" on questions for select using (is_admin_user());
+create policy "Admins can insert questions" on questions for insert with check (is_admin_user());
+create policy "Admins can update questions" on questions for update using (is_admin_user()) with check (is_admin_user());
+create policy "Admins can delete questions" on questions for delete using (is_admin_user());
+
+-- Exam sessions: students can create/read their own session; admins can read/update all
+create policy "Students can create own session" on exam_sessions for insert with check (
+  current_student_id() is not null
+  and student_id = current_student_id()
+  and exists (
+    select 1 from exams e where e.id = exam_id and e.token = token
+  )
 );
-
--- Questions: anyone can read if exam is accessible, only admin can write
-create policy "Questions are viewable by everyone" on questions for select using (true);
-create policy "Admins can insert questions" on questions for insert with check (
-  auth.role() = 'authenticated'
-);
-
--- Exam sessions: students can create/read their own, admins can read all
-create policy "Students can create session" on exam_sessions for insert with check (true);
 create policy "Students can read own session" on exam_sessions for select using (
-  student_id = current_setting('app.current_student_id', true)
+  student_id = current_student_id()
 );
-create policy "Admins can read all sessions" on exam_sessions for select using (
-  auth.role() = 'authenticated'
-);
-create policy "Students can update own session" on exam_sessions for update using (
-  student_id = current_setting('app.current_student_id', true)
-);
+create policy "Admins can read all sessions" on exam_sessions for select using (is_admin_user());
+create policy "Admins can update all sessions" on exam_sessions for update using (is_admin_user()) with check (is_admin_user());
 
--- Answers: students can upsert their own, admins can read all
-create policy "Students can upsert own answers" on answers for insert with check (true);
-create policy "Students can update own answers" on answers for update using (true);
-create policy "Students can read own answers" on answers for select using (true);
-create policy "Admins can read all answers" on answers for select using (
-  auth.role() = 'authenticated'
+-- Answers: students can read/write only answers for their own session; admins can read all
+create policy "Students can insert own answers" on answers for insert with check (
+  exists (
+    select 1 from exam_sessions s
+    where s.id = session_id and s.student_id = current_student_id()
+  )
 );
+create policy "Students can update own answers" on answers for update using (
+  exists (
+    select 1 from exam_sessions s
+    where s.id = session_id and s.student_id = current_student_id()
+  )
+) with check (
+  exists (
+    select 1 from exam_sessions s
+    where s.id = session_id and s.student_id = current_student_id()
+  )
+);
+create policy "Students can read own answers" on answers for select using (
+  exists (
+    select 1 from exam_sessions s
+    where s.id = session_id and s.student_id = current_student_id()
+  )
+);
+create policy "Admins can read all answers" on answers for select using (is_admin_user());
 
--- Warnings: students can read their own, admins can insert
-create policy "Students can read own warnings" on warnings for select using (true);
-create policy "Admins can insert warnings" on warnings for insert with check (
-  auth.role() = 'authenticated'
+-- Warnings: students can read own warnings; admins can insert/read all
+create policy "Students can read own warnings" on warnings for select using (
+  exists (
+    select 1 from exam_sessions s
+    where s.id = session_id and s.student_id = current_student_id()
+  )
 );
+create policy "Admins can read all warnings" on warnings for select using (is_admin_user());
+create policy "Admins can insert warnings" on warnings for insert with check (is_admin_user());
 
--- Event logs: students can insert their own, admins can read all
-create policy "Students can insert own event logs" on event_logs for insert with check (true);
-create policy "Admins can read all event logs" on event_logs for select using (
-  auth.role() = 'authenticated'
+-- Event logs: students can insert/read only their own; admins can read all
+create policy "Students can insert own event logs" on event_logs for insert with check (
+  exists (
+    select 1 from exam_sessions s
+    where s.id = session_id and s.student_id = current_student_id()
+  )
 );
+create policy "Students can read own event logs" on event_logs for select using (
+  exists (
+    select 1 from exam_sessions s
+    where s.id = session_id and s.student_id = current_student_id()
+  )
+);
+create policy "Admins can read all event logs" on event_logs for select using (is_admin_user());
 ```
 
 - [ ] **Step 2: Apply migration locally**
