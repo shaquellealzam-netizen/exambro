@@ -128,6 +128,10 @@ Detail implementasi ada di:
 - [ ] NFR minimum punya evidence (`crash`, `submit`, `load`, `warning latency`, `camera delay`, `concurrency`)
 - [ ] Rollout readiness tersedia untuk internal test, simulasi 100 siswa, pilot, multi-school beta, dan public release gate
 
+Catatan status saat ini:
+- `docs/qa/prd-audit-matrix.md` sudah tidak punya status `planned`/`in_progress`; semua row sudah dipromosikan menjadi `verified`, `gap`, atau `out_of_scope`.
+- Phase 5 **belum complete** karena masih ada row `gap` yang jujur: terutama secure exam runtime target-device validation, camera/grid monitoring evidence, crash-rate evidence, camera-delay evidence, 1000+ concurrency evidence, rollout simulation 100 siswa, dan sign-off pilot/public gate.
+
 ---
 
 ## Eksekusi Berurutan (wajib)
