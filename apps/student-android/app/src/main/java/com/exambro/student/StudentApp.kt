@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import com.exambro.student.data.AnswerAutosaveService
 import com.exambro.student.data.ExamSession
 import com.exambro.student.data.LiveExamRepository
+import com.exambro.student.data.InMemoryResumePointerRepository
 import com.exambro.student.data.LiveQuestion
 import com.exambro.student.data.RealtimeEventClient
 import com.exambro.student.data.ResumePointer
@@ -39,6 +40,10 @@ sealed class AppRoute {
     data class Result(val session: ExamSession) : AppRoute()
 }
 
+fun initialRouteFromPointer(pointer: ResumePointer?): AppRoute {
+    return pointer?.let { AppRoute.Recovery(it) } ?: AppRoute.Login
+}
+
 @Composable
 fun ExamBroApp() {
     val sessionRepository = remember { SupabaseSessionRepository() }
@@ -47,8 +52,9 @@ fun ExamBroApp() {
     val eventClient = remember { RealtimeEventClient() }
     val secureExamController = remember { SecureExamController() }
     val autosaveService = remember { AnswerAutosaveService() }
+    val resumeRepository = remember { InMemoryResumePointerRepository() }
 
-    var route by remember { mutableStateOf<AppRoute>(AppRoute.Login) }
+    var route by remember { mutableStateOf(initialRouteFromPointer(resumeRepository.load())) }
     var authError by remember { mutableStateOf<String?>(null) }
     var autosaveStatus by remember { mutableStateOf("idle") }
     var currentQuestionIndex by remember { mutableStateOf(0) }
@@ -71,6 +77,15 @@ fun ExamBroApp() {
                     val result = sessionRepository.startSession(token, studentId)
                     result.onSuccess { session ->
                         authError = null
+                        resumeRepository.save(
+                            ResumePointer(
+                                sessionId = session.sessionId,
+                                examId = session.examId,
+                                studentId = studentId,
+                                endTimeIso = session.endTime,
+                                lastQuestionIndex = 0,
+                            ),
+                        )
                         route = AppRoute.CameraPermission(session)
                     }.onFailure {
                         val message = it.message ?: "Gagal memulai session"
@@ -153,6 +168,7 @@ fun ExamBroApp() {
                         }
                     }
                     secureExamController.disableSecureMode()
+                    resumeRepository.clear()
                     route = AppRoute.Result(current.session)
                 },
                 questionContent = {
@@ -227,6 +243,7 @@ fun ExamBroApp() {
                 secondaryLabel = "Mulai ulang",
                 onSecondary = {
                     authError = null
+                    resumeRepository.clear()
                     questions.clear()
                     answers.clear()
                     autosaveStatus = "idle"
@@ -258,6 +275,7 @@ fun ExamBroApp() {
             ResultScreen(
                 examTitle = current.session.examTitle,
                 onBackToLogin = {
+                    resumeRepository.clear()
                     questions.clear()
                     answers.clear()
                     autosaveStatus = "idle"
