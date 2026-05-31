@@ -54,7 +54,8 @@ fun ExamBroApp() {
     val autosaveService = remember { AnswerAutosaveService() }
     val resumeRepository = remember { InMemoryResumePointerRepository() }
 
-    var route by remember { mutableStateOf(initialRouteFromPointer(resumeRepository.load())) }
+    var pendingResumePointer by remember { mutableStateOf(resumeRepository.load()) }
+    var route by remember { mutableStateOf(initialRouteFromPointer(pendingResumePointer)) }
     var authError by remember { mutableStateOf<String?>(null) }
     var autosaveStatus by remember { mutableStateOf("idle") }
     var currentQuestionIndex by remember { mutableStateOf(0) }
@@ -92,15 +93,16 @@ fun ExamBroApp() {
                         authError = message
 
                         if (message.contains("supabase_not_configured")) {
-                            route = AppRoute.Recovery(
-                                ResumePointer(
-                                    sessionId = "not-configured",
-                                    examId = "not-configured",
-                                    studentId = studentId,
-                                    endTimeIso = "not-configured",
-                                    lastQuestionIndex = 0,
-                                ),
+                            val pointer = ResumePointer(
+                                sessionId = "not-configured",
+                                examId = "not-configured",
+                                studentId = studentId,
+                                endTimeIso = "not-configured",
+                                lastQuestionIndex = 0,
                             )
+                            pendingResumePointer = pointer
+                            resumeRepository.save(pointer)
+                            route = AppRoute.Recovery(pointer)
                         }
                     }
                 },
@@ -126,7 +128,22 @@ fun ExamBroApp() {
                     loaded.onSuccess {
                         questions.clear()
                         questions.addAll(it.questions)
-                        currentQuestionIndex = 0
+
+                        answers.clear()
+                        for (q in it.questions) {
+                            val hydrated = q.currentAnswer
+                            if (!hydrated.isNullOrBlank()) {
+                                answers[q.id] = hydrated
+                            }
+                        }
+
+                        val pointer = pendingResumePointer
+                        if (pointer != null && questions.isNotEmpty()) {
+                            currentQuestionIndex = pointer.lastQuestionIndex.coerceIn(0, questions.lastIndex)
+                            pendingResumePointer = null
+                        } else {
+                            currentQuestionIndex = 0
+                        }
                     }
                 }
             }
@@ -169,6 +186,7 @@ fun ExamBroApp() {
                     }
                     secureExamController.disableSecureMode()
                     resumeRepository.clear()
+                    pendingResumePointer = null
                     route = AppRoute.Result(current.session)
                 },
                 questionContent = {
@@ -244,6 +262,7 @@ fun ExamBroApp() {
                 onSecondary = {
                     authError = null
                     resumeRepository.clear()
+                    pendingResumePointer = null
                     questions.clear()
                     answers.clear()
                     autosaveStatus = "idle"
@@ -276,6 +295,7 @@ fun ExamBroApp() {
                 examTitle = current.session.examTitle,
                 onBackToLogin = {
                     resumeRepository.clear()
+                    pendingResumePointer = null
                     questions.clear()
                     answers.clear()
                     autosaveStatus = "idle"

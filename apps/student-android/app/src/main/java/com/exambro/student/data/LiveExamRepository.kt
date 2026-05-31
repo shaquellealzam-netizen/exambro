@@ -105,7 +105,8 @@ class LiveExamRepository(private val isLiveConfigured: Boolean) {
                     type = extractJsonString(objectJson, "type") ?: "mcq",
                     content = extractJsonString(objectJson, "content") ?: "",
                     points = extractJsonInt(objectJson, "points") ?: 1,
-                    currentAnswer = extractJsonString(objectJson, "currentAnswer"),
+                    currentAnswer = extractJsonString(objectJson, "answer")
+                        ?: extractJsonString(objectJson, "currentAnswer"),
                     options = parseOptions(objectJson),
                 )
             }
