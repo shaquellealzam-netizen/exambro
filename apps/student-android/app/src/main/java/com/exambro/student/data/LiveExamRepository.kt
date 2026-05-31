@@ -54,7 +54,7 @@ class LiveExamRepository(private val isLiveConfigured: Boolean) {
             }
 
             LoadQuestionsResult(
-                questions = emptyList(),
+                questions = parseQuestions(body),
                 total = extractJsonInt(body, "total") ?: 0,
             )
         }
@@ -86,6 +86,50 @@ class LiveExamRepository(private val isLiveConfigured: Boolean) {
 
             extractJsonBoolean(body, "saved") ?: false
         }
+    }
+
+    private fun parseQuestions(json: String): List<LiveQuestion> {
+        val questionsArray = Regex("\"questions\"\\s*:\\s*\\[(.*)]\\s*,\\s*\"total\"", RegexOption.DOT_MATCHES_ALL)
+            .find(json)
+            ?.groupValues
+            ?.getOrNull(1)
+            ?: return emptyList()
+
+        return questionsArray
+            .split(Regex("\\},\\s*\\{"))
+            .map { raw ->
+                val normalized = raw.trim().trimStart('{').trimEnd('}')
+                val objectJson = "{$normalized}"
+                LiveQuestion(
+                    id = extractJsonString(objectJson, "id") ?: "",
+                    type = extractJsonString(objectJson, "type") ?: "mcq",
+                    content = extractJsonString(objectJson, "content") ?: "",
+                    points = extractJsonInt(objectJson, "points") ?: 1,
+                    currentAnswer = extractJsonString(objectJson, "currentAnswer"),
+                    options = parseOptions(objectJson),
+                )
+            }
+            .filter { it.id.isNotBlank() }
+    }
+
+    private fun parseOptions(json: String): List<QuestionOption> {
+        val optionsBlock = Regex("\"options\"\\s*:\\s*\\[(.*?)]", RegexOption.DOT_MATCHES_ALL)
+            .find(json)
+            ?.groupValues
+            ?.getOrNull(1)
+            ?: return emptyList()
+
+        return optionsBlock
+            .split(Regex("\\},\\s*\\{"))
+            .map { raw ->
+                val normalized = raw.trim().trimStart('{').trimEnd('}')
+                val objectJson = "{$normalized}"
+                QuestionOption(
+                    key = extractJsonString(objectJson, "key") ?: "",
+                    text = extractJsonString(objectJson, "text") ?: "",
+                )
+            }
+            .filter { it.key.isNotBlank() }
     }
 
     private fun extractJsonString(json: String, key: String): String? {

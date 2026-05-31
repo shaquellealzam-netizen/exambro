@@ -48,6 +48,7 @@ fun ExamBroApp() {
     var route by remember { mutableStateOf<AppRoute>(AppRoute.Login) }
     var authError by remember { mutableStateOf<String?>(null) }
     var autosaveStatus by remember { mutableStateOf("idle") }
+    var currentQuestionIndex by remember { mutableStateOf(0) }
     val questions = remember { mutableStateListOf<LiveQuestion>() }
     val answers = remember { mutableStateMapOf<String, String>() }
 
@@ -94,11 +95,19 @@ fun ExamBroApp() {
                     loaded.onSuccess {
                         questions.clear()
                         questions.addAll(it.questions)
+                        currentQuestionIndex = 0
                     }
                 }
             }
 
-            val currentQuestion = questions.firstOrNull()
+            LaunchedEffect(current.session.sessionId, currentQuestionIndex, questions.size) {
+                val warning = warningRepository.pollLatestWarning(current.session.sessionId)
+                if (warning != null && warning.text.isNotBlank()) {
+                    route = AppRoute.Warning(current.session, warning.text)
+                }
+            }
+
+            val currentQuestion = questions.getOrNull(currentQuestionIndex)
 
             ExamShellScreen(
                 examTitle = current.session.examTitle,
@@ -153,6 +162,10 @@ fun ExamBroApp() {
                                     } else {
                                         "failed"
                                     }
+
+                                    if (currentQuestionIndex < questions.lastIndex) {
+                                        currentQuestionIndex += 1
+                                    }
                                 },
                             )
                         }
@@ -173,6 +186,10 @@ fun ExamBroApp() {
                                         "saved"
                                     } else {
                                         "failed"
+                                    }
+
+                                    if (currentQuestionIndex < questions.lastIndex) {
+                                        currentQuestionIndex += 1
                                     }
                                 },
                             )
@@ -207,6 +224,7 @@ fun ExamBroApp() {
                     questions.clear()
                     answers.clear()
                     autosaveStatus = "idle"
+                    currentQuestionIndex = 0
                     route = AppRoute.Login
                 },
             )
