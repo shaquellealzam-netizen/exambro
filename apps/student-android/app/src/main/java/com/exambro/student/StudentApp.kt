@@ -73,7 +73,20 @@ fun ExamBroApp() {
                         authError = null
                         route = AppRoute.CameraPermission(session)
                     }.onFailure {
-                        authError = it.message ?: "Gagal memulai session"
+                        val message = it.message ?: "Gagal memulai session"
+                        authError = message
+
+                        if (message.contains("supabase_not_configured")) {
+                            route = AppRoute.Recovery(
+                                ResumePointer(
+                                    sessionId = "pending",
+                                    examId = "pending",
+                                    studentId = studentId,
+                                    endTimeIso = "unknown",
+                                    lastQuestionIndex = 0,
+                                ),
+                            )
+                        }
                     }
                 },
             )
