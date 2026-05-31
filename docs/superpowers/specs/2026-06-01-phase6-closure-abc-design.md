@@ -97,10 +97,13 @@ Key prefix suggestion: `resume.*`.
 - Artifact output: JSON + Markdown with avg/p95 + pass/fail threshold `< 3000ms`.
 
 ### Steady-state delay measurement
-Practical steady-state approach for closure:
-- Android publisher sends periodic `frame_ts` ticks via DataChannel.
-- Admin computes `now_ms - frame_ts_ms` as steady delay proxy.
-- Artifact output: JSON + Markdown with avg/p95 + pass/fail threshold `< 3000ms`.
+Two-tier plan (explicit about fidelity):
+- **Baseline (Phase 6 closure):** Android publisher sends periodic `frame_ts` ticks via DataChannel.
+  - Admin computes `now_ms - frame_ts_ms` as **steady delay proxy**.
+  - This is not per-video-frame timestamping, but it is a real end-to-end signalling+delivery timing proxy that can be repeated and graphed.
+- **Optional upgrade (later):** true steady-state video delay requires embedding timestamps into video frames (overlay/render pipeline) and reading them back on admin, which is out of scope for quick closure unless explicitly required.
+
+Artifact output: JSON + Markdown with avg/p95 + pass/fail threshold `< 3000ms`, clearly labelled as `proxy` unless optional upgrade implemented.
 
 ### Evidence artifacts
 - `artifacts/camera-ttff-evidence.json` + `.md`
