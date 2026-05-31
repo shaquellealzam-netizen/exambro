@@ -4,6 +4,7 @@ import com.exambro.student.BuildConfig
 import java.io.BufferedReader
 import java.net.HttpURLConnection
 import java.net.URL
+import org.json.JSONObject
 
 private const val FUNCTION_LOAD_SOAL = "/functions/v1/load-soal"
 private const val FUNCTION_SUBMIT_JAWABAN = "/functions/v1/submit-jawaban"
@@ -89,62 +90,74 @@ class LiveExamRepository(private val isLiveConfigured: Boolean) {
     }
 
     private fun parseQuestions(json: String): List<LiveQuestion> {
-        val questionsArray = Regex("\"questions\"\\s*:\\s*\\[(.*)]\\s*,\\s*\"total\"", RegexOption.DOT_MATCHES_ALL)
-            .find(json)
-            ?.groupValues
-            ?.getOrNull(1)
-            ?: return emptyList()
+        return runCatching {
+            val root = JSONObject(json)
+            val questions = root.optJSONArray("questions") ?: return emptyList()
 
-        return questionsArray
-            .split(Regex("\\},\\s*\\{"))
-            .map { raw ->
-                val normalized = raw.trim().trimStart('{').trimEnd('}')
-                val objectJson = "{$normalized}"
-                LiveQuestion(
-                    id = extractJsonString(objectJson, "id") ?: "",
-                    type = extractJsonString(objectJson, "type") ?: "mcq",
-                    content = extractJsonString(objectJson, "content") ?: "",
-                    points = extractJsonInt(objectJson, "points") ?: 1,
-                    currentAnswer = extractJsonString(objectJson, "answer")
-                        ?: extractJsonString(objectJson, "currentAnswer"),
-                    options = parseOptions(objectJson),
-                )
+            buildList {
+                for (i in 0 until questions.length()) {
+                    val q = questions.optJSONObject(i) ?: continue
+
+                    val optionsArray = q.optJSONArray("options")
+                    val options = buildList {
+                        if (optionsArray != null) {
+                            for (j in 0 until optionsArray.length()) {
+                                val opt = optionsArray.optJSONObject(j) ?: continue
+                                val key = opt.optString("key")
+                                if (key.isNotBlank()) {
+                                    add(
+                                        QuestionOption(
+                                            key = key,
+                                            text = opt.optString("text"),
+                                        ),
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    val id = q.optString("id")
+                    if (id.isBlank()) continue
+
+                    add(
+                        LiveQuestion(
+                            id = id,
+                            type = q.optString("type", "mcq"),
+                            content = q.optString("content"),
+                            points = q.optInt("points", 1),
+                            currentAnswer = q.optString("answer").ifBlank { null },
+                            options = options,
+                        ),
+                    )
+                }
             }
-            .filter { it.id.isNotBlank() }
-    }
-
-    private fun parseOptions(json: String): List<QuestionOption> {
-        val optionsBlock = Regex("\"options\"\\s*:\\s*\\[(.*?)]", RegexOption.DOT_MATCHES_ALL)
-            .find(json)
-            ?.groupValues
-            ?.getOrNull(1)
-            ?: return emptyList()
-
-        return optionsBlock
-            .split(Regex("\\},\\s*\\{"))
-            .map { raw ->
-                val normalized = raw.trim().trimStart('{').trimEnd('}')
-                val objectJson = "{$normalized}"
-                QuestionOption(
-                    key = extractJsonString(objectJson, "key") ?: "",
-                    text = extractJsonString(objectJson, "text") ?: "",
-                )
-            }
-            .filter { it.key.isNotBlank() }
+        }.getOrDefault(emptyList())
     }
 
     private fun extractJsonString(json: String, key: String): String? {
-        val regex = Regex("\"$key\"\\s*:\\s*\"([^\"]*)\"")
-        return regex.find(json)?.groupValues?.getOrNull(1)
+        return runCatching { JSONObject(json).optString(key).ifBlank { null } }.getOrNull()
     }
 
     private fun extractJsonBoolean(json: String, key: String): Boolean? {
-        val regex = Regex("\"$key\"\\s*:\\s*(true|false)")
-        return regex.find(json)?.groupValues?.getOrNull(1)?.toBooleanStrictOrNull()
+        return runCatching {
+            val value = JSONObject(json).opt(key)
+            when (value) {
+                is Boolean -> value
+                is String -> value.toBooleanStrictOrNull()
+                else -> null
+            }
+        }.getOrNull()
     }
 
     private fun extractJsonInt(json: String, key: String): Int? {
-        val regex = Regex("\"$key\"\\s*:\\s*(\\d+)")
-        return regex.find(json)?.groupValues?.getOrNull(1)?.toIntOrNull()
+        return runCatching {
+            val value = JSONObject(json).opt(key)
+            when (value) {
+                is Int -> value
+                is Number -> value.toInt()
+                is String -> value.toIntOrNull()
+                else -> null
+            }
+        }.getOrNull()
     }
 }

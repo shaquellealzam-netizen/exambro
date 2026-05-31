@@ -138,11 +138,21 @@ fun ExamBroApp() {
                         }
 
                         val pointer = pendingResumePointer
-                        if (pointer != null && questions.isNotEmpty()) {
-                            currentQuestionIndex = pointer.lastQuestionIndex.coerceIn(0, questions.lastIndex)
+                        val isMatchingPointer = pointer != null &&
+                            pointer.sessionId == current.session.sessionId &&
+                            pointer.examId == current.session.examId
+
+                        if (isMatchingPointer && questions.isNotEmpty()) {
+                            val safePointer = pointer ?: return@onSuccess
+                            currentQuestionIndex = safePointer.lastQuestionIndex.coerceIn(0, questions.lastIndex)
                             pendingResumePointer = null
+                            resumeRepository.clear()
                         } else {
                             currentQuestionIndex = 0
+                            if (pointer != null) {
+                                pendingResumePointer = null
+                                resumeRepository.clear()
+                            }
                         }
                     }
                 }
@@ -213,9 +223,21 @@ fun ExamBroApp() {
                                         "failed"
                                     }
 
-                                    if (currentQuestionIndex < questions.lastIndex) {
-                                        currentQuestionIndex += 1
+                                    val nextIndex = if (currentQuestionIndex < questions.lastIndex) {
+                                        currentQuestionIndex + 1
+                                    } else {
+                                        currentQuestionIndex
                                     }
+                                    currentQuestionIndex = nextIndex
+                                    resumeRepository.save(
+                                        ResumePointer(
+                                            sessionId = current.session.sessionId,
+                                            examId = current.session.examId,
+                                            studentId = "unknown",
+                                            endTimeIso = current.session.endTime,
+                                            lastQuestionIndex = nextIndex,
+                                        ),
+                                    )
                                 },
                             )
                         }
@@ -238,9 +260,21 @@ fun ExamBroApp() {
                                         "failed"
                                     }
 
-                                    if (currentQuestionIndex < questions.lastIndex) {
-                                        currentQuestionIndex += 1
+                                    val nextIndex = if (currentQuestionIndex < questions.lastIndex) {
+                                        currentQuestionIndex + 1
+                                    } else {
+                                        currentQuestionIndex
                                     }
+                                    currentQuestionIndex = nextIndex
+                                    resumeRepository.save(
+                                        ResumePointer(
+                                            sessionId = current.session.sessionId,
+                                            examId = current.session.examId,
+                                            studentId = "unknown",
+                                            endTimeIso = current.session.endTime,
+                                            lastQuestionIndex = nextIndex,
+                                        ),
+                                    )
                                 },
                             )
                         }
