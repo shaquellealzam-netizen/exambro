@@ -25,6 +25,41 @@ This spec defines Phase 6 closure work for:
 - Full proctor camera grid UI production design.
 - Multi-region scaling.
 
+## Alternatives considered (not selected)
+
+### Approach 2 — Client-heavy resume state + LiveKit
+**Ringkas:** Persist state lokal lebih lengkap (questions + answers + richer route state) supaya resume bisa instan dan minim backend roundtrip.
+
+**Kelebihan:**
+- UX resume cepat saat jaringan buruk.
+- Lebih sedikit blocking call saat relaunch.
+
+**Alasan tidak dipilih untuk Phase 6:**
+- Risiko inkonsistensi tinggi terhadap source-of-truth backend (session status, submission state).
+- Validasi/migrasi state lokal lebih kompleks.
+- Menambah scope testing signifikan untuk edge-cases (stale cache, partial writes, schema drift).
+
+### Approach 3 — Camera measurement via control-plane proxy only
+**Ringkas:** Ukur hanya signalling/token/join timing tanpa real video publish/subscribe media-path.
+
+**Kelebihan:**
+- Paling cepat dibuat.
+- Stabil dan ringan untuk CI.
+
+**Alasan tidak dipilih untuk Phase 6:**
+- Tidak cukup untuk menutup klaim PRD "camera stream delay < 3 detik" karena bukan real media-path.
+- Bisa dipakai indikator teknis awal, tapi bukan evidence final untuk closure KPI camera delay.
+
+---
+
+## Selected approach
+Spec ini mengeksekusi **Approach 1** sebagai jalur utama karena paling seimbang antara:
+- fidelity evidence terhadap KPI PRD,
+- kecepatan implementasi dalam repo saat ini,
+- dan kontrol scope agar tetap dapat ditutup secara auditable.
+
+---
+
 ---
 
 ## A) Android crash/restart resume (Recovery Screen + backend validate)
