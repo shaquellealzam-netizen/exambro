@@ -125,7 +125,9 @@ class LiveExamRepository(private val isLiveConfigured: Boolean) {
                             type = q.optString("type", "mcq"),
                             content = q.optString("content"),
                             points = q.optInt("points", 1),
-                            currentAnswer = q.optString("answer").ifBlank { null },
+                            currentAnswer = q.optString("answer").ifBlank {
+                                q.optString("currentAnswer")
+                            }.ifBlank { null },
                             options = options,
                         ),
                     )
