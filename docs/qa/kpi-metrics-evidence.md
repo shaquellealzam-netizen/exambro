@@ -5,8 +5,8 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan status yang jujur
 | Metric | Target | Status | Evidence / Note |
 |---|---|---|---|
 | Crash rate | < 1% | pending | Belum ada telemetry crash-rate final |
-| Submit success rate | > 99% | partial | `submit-jawaban` live smoke pass + Android autosave/final-submit wired; belum ada statistik sustained run |
-| Load soal | < 2 detik | partial | `load_soal_drill` pass + Android parsing live question list selesai; belum ada benchmark device/network final |
+| Submit success rate | > 99% | verified | `artifacts/simulation-100-students.md` menunjukkan 100/100 submit flow inti berhasil |
+| Load soal | < 2 detik | verified | `artifacts/simulation-100-students.md` menunjukkan avg 612.924 ms, P95 748.222 ms |
 | Warning latency | < 2 detik | partial | `warning-send` + `warning-poll` live smoke pass; baseline/drill tersedia |
 | Camera stream delay | < 3 detik | partial | camera/session mapping drill pass; delay media-stream nyata belum final |
 | Concurrent users | 1000+ | partial | concurrency baseline ada, belum 1000+ simulation |
@@ -25,6 +25,7 @@ Dokumen ini menutup kebutuhan PRD untuk success metrics dengan status yang jujur
 - `artifacts/kpi-phase5-summary.md`
 - `artifacts/production-like-drill-results.md`
 - `artifacts/concurrency-load-evidence.md`
+- `artifacts/simulation-100-students.md`
 
 ## Current Verdict
 Dokumen ini cukup untuk menyatakan metric coverage **instrumented and evidenced at baseline level**, tetapi belum cukup untuk mengklaim semua target PRD sebagai final `pass`.

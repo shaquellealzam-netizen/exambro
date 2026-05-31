@@ -2,7 +2,8 @@
   "scripts": {
     "measure:phase5:kpi": "node scripts/measure-phase5-kpi.mjs",
     "drill:production-like": "node scripts/run-production-like-drill.mjs",
-    "measure:concurrency": "node scripts/run-concurrency-load-evidence.mjs"
+    "measure:concurrency": "node scripts/run-concurrency-load-evidence.mjs",
+    "simulate:100-students": "node scripts/run-100-student-simulation.mjs"
   },
   "devDependencies": {
     "supabase": "^2.101.0"

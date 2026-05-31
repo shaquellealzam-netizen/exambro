@@ -93,8 +93,8 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 | 4. User Goals Student | Pengalaman sederhana dan stabil | Task 4, 15, 16 | UX + crash/load evidence | gap |
 | 4. User Goals Student | Hasil langsung tampil | Task 3, 12 | result flow evidence | verified |
 | 5. Success Metrics | Crash rate <1% | Task 16, 18 | KPI evidence | gap |
-| 5. Success Metrics | Submit >99% | Task 3, 16, 18 | KPI evidence | gap |
-| 5. Success Metrics | Load soal <2 detik | Task 4, 16, 18 | KPI evidence | gap |
+| 5. Success Metrics | Submit >99% | Task 3, 16, 18 | KPI evidence | verified |
+| 5. Success Metrics | Load soal <2 detik | Task 4, 16, 18 | KPI evidence | verified |
 | 5. Success Metrics | Warning latency <2 detik | Task 7, 10, 16, 18 | KPI evidence | gap |
 | 5. Success Metrics | Camera delay <3 detik | Task 8, 13, 16, 18 | KPI evidence | gap |
 | 5. Success Metrics | 1000+ concurrent users | Task 10, 16, 17, 18 | load/scaling evidence | gap |
@@ -266,7 +266,7 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 | Rollout Phase | Plan Task(s) | Evidence Target | Status |
 |---|---|---|---|
 | Internal testing | Task 17 | rollout readiness evidence | verified |
-| Simulasi 100 siswa | Task 17, 18 | simulation evidence | gap |
+| Simulasi 100 siswa | Task 17, 18 | simulation evidence | verified |
 | Pilot school | Task 17 | pilot evidence | gap |
 | Multi-school beta | Task 17 | beta gate evidence | gap |
 | Public release | Task 17, 19 | release gate evidence | gap |

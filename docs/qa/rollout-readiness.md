@@ -13,6 +13,7 @@ Dokumen ini memetakan fase rollout dari PRD ke gate yang bisa diperiksa berdasar
 - [x] Submit success dicatat (live smoke + boundary evidence)
 - [x] Warning latency dicatat (baseline/drill evidence)
 - [ ] Camera delay dicatat dengan media-stream runtime nyata
+- [x] Evidence simulasi 100 siswa terlampir (`artifacts/simulation-100-students.md`)
 
 ## Phase 3 — Pilot School
 - [ ] Security review complete (manual/final security sign-off masih dibutuhkan)

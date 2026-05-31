@@ -1,7 +1,7 @@
 # Load Test Summary
 
 ## Current State
-Load/concurrency evidence untuk Phase 4 sudah tersedia pada level **baseline + production-like drill**, namun belum menutup klaim final PRD `1000+ concurrent users`.
+Load/concurrency evidence untuk Phase 4 sudah tersedia pada level **baseline + production-like drill + 100-student live simulation**, namun belum menutup klaim final PRD `1000+ concurrent users`.
 
 ## Evidence Available Now
 ### 1. Lightweight Concurrency Baseline
@@ -30,6 +30,17 @@ Sumber: `artifacts/production-like-drill-results.md`
 - `submit-jawaban` live pass
 - `warning-send` + `warning-poll` live pass
 - `event-log` live pass
+
+### 4. 100 Student Live Simulation
+Sumber: `artifacts/simulation-100-students.md`
+
+| Flow | Avg (ms) | P95 (ms) |
+|---|---:|---:|
+| auth-session | 2731.483 | 2857.306 |
+| load-soal | 612.924 | 748.222 |
+| submit-jawaban | 315.965 | 453.45 |
+
+- 100/100 simulated students berhasil melalui flow live inti
 
 ## Interpretation
 - Semua jalur inti sudah menunjukkan **fungsi live berjalan**.

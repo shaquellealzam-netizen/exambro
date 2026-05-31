@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-05-31T19:06:55.024Z",
+  "studentCount": 100,
+  "successCount": 100,
+  "failureCount": 0,
+  "auth": {
+    "averageMs": 2731.483,
+    "p95Ms": 2857.306
+  },
+  "loadSoal": {
+    "averageMs": 612.924,
+    "p95Ms": 748.222
+  },
+  "submit": {
+    "averageMs": 315.965,
+    "p95Ms": 453.45
+  },
+  "failures": []
+}
