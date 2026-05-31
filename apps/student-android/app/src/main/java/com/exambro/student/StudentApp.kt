@@ -13,6 +13,7 @@ import com.exambro.student.data.ExamSession
 import com.exambro.student.data.LiveExamRepository
 import com.exambro.student.data.LiveQuestion
 import com.exambro.student.data.RealtimeEventClient
+import com.exambro.student.data.ResumePointer
 import com.exambro.student.data.SupabaseSessionRepository
 import com.exambro.student.data.WarningStreamRepository
 import com.exambro.student.security.SecureExamController
@@ -24,6 +25,7 @@ import com.exambro.student.ui.QuestionEssayScreen
 import com.exambro.student.ui.QuestionMcqScreen
 import com.exambro.student.ui.ResultScreen
 import com.exambro.student.ui.TokenEntryScreen
+import com.exambro.student.ui.RecoveryScreen
 import com.exambro.student.ui.WarningOverlayScreen
 
 sealed class AppRoute {
@@ -33,6 +35,7 @@ sealed class AppRoute {
     data class Exam(val session: ExamSession) : AppRoute()
     data class Warning(val session: ExamSession, val message: String) : AppRoute()
     data class AppBackgrounded(val session: ExamSession) : AppRoute()
+    data class Recovery(val pointer: ResumePointer) : AppRoute()
     data class Result(val session: ExamSession) : AppRoute()
 }
 
@@ -195,6 +198,21 @@ fun ExamBroApp() {
                             )
                         }
                     }
+                },
+            )
+        }
+
+        is AppRoute.Recovery -> {
+            RecoveryScreen(
+                headline = "Pemulihan Ujian",
+                detail = "Session ${current.pointer.sessionId} terdeteksi. Lanjutkan ujian atau mulai ulang.",
+                primaryLabel = "Lanjut ujian",
+                onPrimary = {
+                    route = AppRoute.TokenEntry
+                },
+                secondaryLabel = "Mulai ulang",
+                onSecondary = {
+                    route = AppRoute.TokenEntry
                 },
             )
         }
