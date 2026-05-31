@@ -79,6 +79,7 @@ interface ResumePointerRepository {
 }
 
 class InMemoryResumePointerRepository : ResumePointerRepository {
+    @Volatile
     private var latest: ResumePointer? = null
 
     override fun load(): ResumePointer? = latest

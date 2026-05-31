@@ -12,7 +12,7 @@ class ResumePointerRepositoryTest {
         val repo = InMemoryResumePointerRepository()
         val pointer = ResumePointer("sess", "exam", "student", "2026-06-01T00:00:00Z", 3)
         repo.save(pointer)
-        assertEquals(pointer.sessionId, repo.load()?.sessionId)
+        assertEquals(pointer, repo.load())
     }
 
     @Test
