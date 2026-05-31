@@ -15,6 +15,7 @@ import com.exambro.student.data.InMemoryResumePointerRepository
 import com.exambro.student.data.LiveQuestion
 import com.exambro.student.data.RealtimeEventClient
 import com.exambro.student.data.ResumePointer
+import com.exambro.student.data.ResumePointerRepository
 import com.exambro.student.data.SupabaseSessionRepository
 import com.exambro.student.data.WarningStreamRepository
 import com.exambro.student.security.SecureExamController
@@ -45,14 +46,13 @@ fun initialRouteFromPointer(pointer: ResumePointer?): AppRoute {
 }
 
 @Composable
-fun ExamBroApp() {
+fun ExamBroApp(resumeRepository: ResumePointerRepository = InMemoryResumePointerRepository()) {
     val sessionRepository = remember { SupabaseSessionRepository() }
     val liveExamRepository = remember { LiveExamRepository(isLiveConfigured = sessionRepository.isConfigured()) }
     val warningRepository = remember { WarningStreamRepository() }
     val eventClient = remember { RealtimeEventClient() }
     val secureExamController = remember { SecureExamController() }
     val autosaveService = remember { AnswerAutosaveService() }
-    val resumeRepository = remember { InMemoryResumePointerRepository() }
 
     var pendingResumePointer by remember { mutableStateOf(resumeRepository.load()) }
     var route by remember { mutableStateOf(initialRouteFromPointer(pendingResumePointer)) }
