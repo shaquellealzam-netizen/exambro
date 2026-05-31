@@ -43,7 +43,7 @@ class SupabaseSessionRepository {
 
             val statusCode = connection.responseCode
             val source = if (statusCode in 200..299) connection.inputStream else connection.errorStream
-            val body = source.bufferedReader().use(BufferedReader::readText)
+            val body = source?.bufferedReader()?.use(BufferedReader::readText).orEmpty()
 
             if (statusCode !in 200..299) {
                 throw IllegalStateException(extractJsonString(body, "error") ?: "auth_session_failed")
@@ -80,15 +80,24 @@ class SupabaseSessionRepository {
 
             val statusCode = connection.responseCode
             val source = if (statusCode in 200..299) connection.inputStream else connection.errorStream
-            val body = source.bufferedReader().use(BufferedReader::readText)
+            val body = source?.bufferedReader()?.use(BufferedReader::readText).orEmpty()
 
             if (statusCode !in 200..299) {
                 throw IllegalStateException(extractJsonString(body, "error") ?: "session_policy_failed")
             }
 
+            val valid = extractJsonBoolean(body, "valid")
+                ?: throw IllegalStateException("session_policy_invalid_payload_missing_valid")
+            val status = extractJsonString(body, "status")
+                ?: if (valid) {
+                    throw IllegalStateException("session_policy_invalid_payload_missing_status")
+                } else {
+                    "unknown"
+                }
+
             SessionPolicyResult(
-                valid = extractJsonBoolean(body, "valid") ?: false,
-                status = extractJsonString(body, "status") ?: "unknown",
+                valid = valid,
+                status = status,
                 reason = extractJsonString(body, "reason"),
             )
         }

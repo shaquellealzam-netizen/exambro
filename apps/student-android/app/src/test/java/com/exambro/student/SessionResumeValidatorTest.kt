@@ -23,4 +23,10 @@ class SessionResumeValidatorTest {
         val decision = SessionResumeValidator().decide(status = "active", ended = true)
         assertEquals(ResumeDecision.RestartFlow, decision)
     }
+
+    @Test
+    fun decision_submitted_evenWhenEnded_routesToResult() {
+        val decision = SessionResumeValidator().decide(status = "submitted", ended = true)
+        assertEquals(ResumeDecision.GoToResult, decision)
+    }
 }

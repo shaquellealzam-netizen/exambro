@@ -8,8 +8,8 @@ enum class ResumeDecision {
 
 class SessionResumeValidator {
     fun decide(status: String, ended: Boolean): ResumeDecision {
-        if (ended) return ResumeDecision.RestartFlow
         if (status == "submitted") return ResumeDecision.GoToResult
+        if (ended) return ResumeDecision.RestartFlow
         if (status == "active") return ResumeDecision.ResumeExam
         return ResumeDecision.RestartFlow
     }
