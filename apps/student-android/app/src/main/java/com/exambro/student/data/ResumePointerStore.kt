@@ -71,3 +71,23 @@ data class ResumePointer(
         }
     }
 }
+
+interface ResumePointerRepository {
+    fun load(): ResumePointer?
+    fun save(pointer: ResumePointer)
+    fun clear()
+}
+
+class InMemoryResumePointerRepository : ResumePointerRepository {
+    private var latest: ResumePointer? = null
+
+    override fun load(): ResumePointer? = latest
+
+    override fun save(pointer: ResumePointer) {
+        latest = pointer
+    }
+
+    override fun clear() {
+        latest = null
+    }
+}
