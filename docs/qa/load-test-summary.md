@@ -1,30 +1,47 @@
 # Load Test Summary
 
 ## Current State
-Belum ada hasil load test final yang bisa dipakai untuk menandai target PRD `1000+ concurrent users` sebagai `verified`.
+Load/concurrency evidence untuk Phase 4 sudah tersedia pada level **baseline + production-like drill**, namun belum menutup klaim final PRD `1000+ concurrent users`.
 
-## Available Supporting Evidence
-- Event pipeline boundary tersedia
-- Warning flow tersedia
-- Stream room mapping tersedia
-- Session policy boundary tersedia
-- Admin/student core flow smoke tests lulus
+## Evidence Available Now
+### 1. Lightweight Concurrency Baseline
+Sumber: `artifacts/concurrency-load-evidence.md`
 
-## Required Final Measurements
-- Concurrent users sustained
-- Warning latency under load
-- Camera stream delay under load
-- Submit success rate under load
-- Error rate / crash behavior under load
+| Target | Requests | Success | Fail | Avg (ms) | P95 (ms) |
+|---|---:|---:|---:|---:|---:|
+| warning_flow_load | 10 | 10 | 0 | 0.005 | 0.017 |
+| session_policy_load | 10 | 10 | 0 | 0.005 | 0.019 |
+| realtime_event_load | 10 | 10 | 0 | 0.003 | 0.014 |
+| event_log_load | 10 | 10 | 0 | 0.002 | 0.009 |
 
-## Baseline Harness Note
-Local KPI harness memberi baseline app-level timing yang repeatable, tapi belum menggantikan multi-user load simulation.
+### 2. Production-Like Drill
+Sumber: `artifacts/production-like-drill-results.md`
 
-## Production-Like Drill Note
-Gunakan drill artifacts sebagai bukti perantara sebelum multi-user load simulation penuh.
+| Drill | Duration (ms) | Status |
+|---|---:|---|
+| warning_flow_drill | 0.016 | pass |
+| load_soal_drill | 0.02 | pass |
+| event_persistence_drill | 0.012 | pass |
+| camera_session_mapping_drill | 0.013 | pass |
 
-## Lightweight Concurrency Baseline
-Lihat `artifacts/concurrency-load-evidence.md` untuk baseline burst-style lokal yang menjembatani gap sebelum simulasi multi-user yang lebih berat.
+### 3. Direct Live Runtime Smoke
+- `auth-session` live pass
+- `load-soal` live pass dengan 2 soal seeded
+- `submit-jawaban` live pass
+- `warning-send` + `warning-poll` live pass
+- `event-log` live pass
+
+## Interpretation
+- Semua jalur inti sudah menunjukkan **fungsi live berjalan**.
+- Baseline concurrency saat ini cukup untuk hardening confidence, **belum cukup** untuk klaim 1000+ concurrent users.
+- Evidence sekarang cocok untuk internal/pilot gate, bukan public-scale final gate.
+
+## Remaining Load Gaps Before Final Public Claim
+- 100+ / 500+ / 1000+ concurrent synthetic run
+- submit success rate under sustained load
+- warning latency under sustained load
+- camera stream delay under realistic media load
+- observed error rate / retry behavior under load
 
 ## Closure Rule
-Dokumen ini harus diisi ulang dengan angka nyata sebelum Task 19 PRD closure.
+Dokumen ini dapat dinaikkan ke `verified` untuk target PRD concurrency hanya setelah ada run yang secara eksplisit menunjukkan kapasitas mendekati/di atas 1000 concurrent users dengan error profile yang terdokumentasi.

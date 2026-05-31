@@ -1,60 +1,45 @@
 # NFR Validation Report
 
-Dokumen ini mencatat status validasi NFR sesuai PRD untuk phase 5.
+Dokumen ini mencatat status validasi NFR sesuai PRD setelah closure Phase 3 live runtime dan eksekusi hardening/release-readiness Phase 4.
 
 ## Legend
-- `verified` = sudah ada evidence
-- `partial` = ada evidence sebagian
-- `pending` = belum ada evidence terukur final
+- `verified` = ada evidence langsung yang cukup untuk klaim area tersebut
+- `partial` = ada evidence kuat, tetapi belum cukup untuk klaim production-grade/final target PRD
+- `pending` = belum ada evidence yang memadai
 
 | NFR Area | Target PRD | Status | Evidence |
 |---|---|---|---|
-| Submit success rate | > 99% | partial | Boundary autosave/submit dan test runtime sudah ada; belum ada hasil load simulation final |
-| Load soal latency | < 2 detik | partial | Baseline + production-like drill tersedia, belum benchmark production final |
-| Warning latency | < 2 detik | partial | Baseline + production-like drill tersedia, belum final under real load |
-| Camera delay | < 3 detik | partial | Camera/session drill ada, tapi delay stream nyata belum terukur final |
-| Crash rate | < 1% | pending | Belum ada crash-stat dari drill/runtime telemetry |
-| Concurrent users | 1000+ | partial | Lightweight concurrency evidence tersedia, belum simulasi produksi multi-user final |
-| Android support | Android 8+ | partial | Build/test Android pass; device matrix Android 8+ belum ditutup |
-| HTTPS mandatory | HTTPS | partial | Supabase endpoints menggunakan HTTPS; belum ada checklist hard-assert seluruh endpoint |
-| Stream security | secure transport | partial | LiveKit mapping dan token boundary ada; checklist hardening belum ditutup |
-| Horizontal scaling | scalable | pending | Belum ada hasil uji scaling final |
+| Submit success rate | > 99% | partial | Live smoke `submit-jawaban` berhasil + autosave/final-submit Android wired; belum ada run statistik skala besar |
+| Load soal latency | < 2 detik | partial | `artifacts/production-like-drill-results.md` menunjukkan `load_soal_drill` pass; Android sekarang parse response live; belum benchmark device/network produksi |
+| Warning latency | < 2 detik | partial | `warning-send` + `warning-poll` live smoke pass; baseline dan drill tersedia; belum ada latency measurement di kondisi multi-user nyata |
+| Camera delay | < 3 detik | partial | camera/session mapping drill pass; UI/runtime guard ada; delay stream real belum diukur penuh |
+| Crash rate | < 1% | pending | belum ada telemetry crash-rate final |
+| Concurrent users | 1000+ | partial | `artifacts/concurrency-load-evidence.md` tersedia sebagai lightweight baseline; belum 1000+ concurrent production simulation |
+| Android support | Android 8+ | partial | Gradle/unit tests pass; minSdk 26 (Android 8); device matrix nyata belum ditutup |
+| HTTPS mandatory | HTTPS | verified | Semua smoke test live dijalankan ke `https://leitkpdcadpsyiciwouu.supabase.co/...` |
+| Stream security | secure transport | partial | boundary secure transport diasumsikan via Supabase HTTPS dan arsitektur WebRTC secure; bukti runtime media path belum penuh |
+| Horizontal scaling | scalable | partial | concurrency baseline + rollout gates tersedia; belum ada measurement cluster-scale final |
 
 ## Current Evidence Sources
-- Web lint + smoke tests phase 5 (auth, warning, realtime, grading)
-- Android unit test runs phase 5 (auth/session/runtime/security/camera/stream)
-- Supabase function boundaries (auth-session, session-policy, warning-send, event-log, stream-session-token)
-- Edge-case matrix (`docs/qa/edge-case-matrix.md`)
-- KPI harness artifacts (`artifacts/kpi-phase5-baseline.json`, `artifacts/kpi-phase5-summary.md`)
+- `artifacts/kpi-phase5-summary.md`
+- `artifacts/production-like-drill-results.md`
+- `artifacts/concurrency-load-evidence.md`
+- live Phase 3 smoke: `auth-session`, `load-soal`, `submit-jawaban`, `warning-send`, `warning-poll`, `event-log`
+- Android unit tests via Gradle
+- Admin web lint + smoke tests via Vitest
 
-## Baseline Harness Coverage
-- Warning flow baseline tersedia
-- Session policy baseline tersedia
-- Realtime event baseline tersedia
-- Event log baseline tersedia
-- Production-like load dan concurrency evidence masih pending
-- KPI harness artifacts (`artifacts/kpi-phase5-baseline.json`, `artifacts/kpi-phase5-summary.md`)
+## Direct Live Smoke Coverage Added
+- `auth-session` returns valid session for `TEST123`
+- `load-soal` returns 2 live questions for `exam_test_001`
+- `submit-jawaban` persists answer successfully
+- `warning-send` + `warning-poll` prove live warning persistence/retrieval path
+- `event-log` proves suspicious activity/event persistence path
 
-## Baseline Harness Coverage
-- Warning flow baseline available
-- Session policy baseline available
-- Realtime event baseline available
-- Event log baseline available
-- Production-like load and concurrency evidence still pending
+## Scaling Assumption Notes
+- Current evidence supports a **functionally complete** live runtime path.
+- Current evidence does **not** yet justify claiming production-grade 1000+ concurrent support.
+- Before final public-release sign-off, run heavier multi-user load against warning/session/question-submit paths and document error rates.
 
-## Re-run Note After Persistence Hardening
-Latency, warning, submit, dan concurrency measurement harus direfresh pada jalur yang sekarang sudah persistence-backed.
-
-## Production-Like Drill Baseline
-Production-like drill artifacts sekarang tersedia dan harus dijadikan bukti sebelum metric dipromosikan dari `partial` ke `verified`.
-
-## Lightweight Concurrency Evidence
-Local burst-style concurrency baseline sekarang tersedia. Ini meningkatkan confidence di atas single-run baseline, tetapi belum menggantikan validasi full production-scale.
-
-## Remaining Actions Before PRD Closure
-1. Jalankan load simulation dan isi metrik latency + concurrency.
-2. Jalankan manual drill camera/warning realtime dan isi delay metrics.
-3. Finalisasi device matrix Android 8+.
-4. Tutup checklist HTTPS/stream security hardening.
-5. Sinkronkan status akhir ke `docs/qa/kpi-metrics-evidence.md`.
-6. Ulangi measurement untuk boundary warning/session/realtime/event-log yang baru dihardening.
+## Android 8+ Note
+- Build config sets `minSdk = 26`, matching Android 8+
+- Remaining gap is not code-compatibility baseline, but device/emulator sample verification matrix
