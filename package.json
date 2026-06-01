@@ -5,7 +5,8 @@
     "measure:concurrency": "node scripts/run-concurrency-load-evidence.mjs",
     "simulate:100-students": "node scripts/run-100-student-simulation.mjs",
     "measure:warning-latency": "node scripts/measure-warning-latency.mjs",
-    "measure:concurrency-1000": "node scripts/run-concurrency-1000.mjs"
+    "measure:concurrency-1000": "node scripts/run-concurrency-1000.mjs",
+    "drill:pack": "node scripts/generate-manual-drill-artifacts.mjs"
   },
   "devDependencies": {
     "supabase": "^2.101.0"

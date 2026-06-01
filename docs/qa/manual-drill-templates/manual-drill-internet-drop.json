@@ -1,0 +1,39 @@
+{
+  "generatedAt": "",
+  "operator": "",
+  "device": {
+    "model": "",
+    "androidVersion": "",
+    "buildType": "debug"
+  },
+  "examSession": {
+    "sessionId": "",
+    "examId": "",
+    "studentId": ""
+  },
+  "steps": [
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Putuskan koneksi internet saat exam active",
+      "observed": "",
+      "pass": false
+    },
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Amati perilaku app (crash/warning/state)",
+      "observed": "",
+      "pass": false
+    },
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Pulihkan koneksi dan cek recovery",
+      "observed": "",
+      "pass": false
+    }
+  ],
+  "verdict": "fail",
+  "notes": ""
+}

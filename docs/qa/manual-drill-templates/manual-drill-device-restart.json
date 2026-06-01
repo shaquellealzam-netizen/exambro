@@ -1,0 +1,39 @@
+{
+  "generatedAt": "",
+  "operator": "",
+  "device": {
+    "model": "",
+    "androidVersion": "",
+    "buildType": "debug"
+  },
+  "examSession": {
+    "sessionId": "",
+    "examId": "",
+    "studentId": ""
+  },
+  "steps": [
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Restart device saat exam active (cold boot)",
+      "observed": "",
+      "pass": false
+    },
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Buka student app kembali",
+      "observed": "",
+      "pass": false
+    },
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Cek session recovery / re-entry behavior",
+      "observed": "",
+      "pass": false
+    }
+  ],
+  "verdict": "fail",
+  "notes": ""
+}
