@@ -13,6 +13,7 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 - `planned` = sudah ada task di plan
 - `in_progress` = sedang dikerjakan
 - `verified` = implementasi + evidence sudah ada
+- `partial` = ada evidence awal, tapi belum cukup untuk klaim production-grade/final
 - `gap` = belum punya coverage yang memadai
 - `out_of_scope` = memang di luar scope PRD aktif
 
@@ -20,10 +21,10 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 ## Remaining Live-Only Blockers
 
-- Internet drop drill pack tersedia
-- Device restart drill pack tersedia
-- App crash drill pack tersedia
-- Full PRD closure masih bergantung pada evidence operator dari tiga drill ini
+- Internet drop drill pack tersedia (template + sample artifact)
+- Device restart drill pack tersedia (template)
+- App crash drill pack tersedia (template)
+- Full PRD closure masih bergantung pada evidence operator untuk device-restart + app-crash, plus pengukuran media-stream delay real
 
 ## Concurrency Evidence Snapshot
 
@@ -247,7 +248,7 @@ Gunakan dokumen ini saat menjalankan `phase-6` tasks dan saat final closure.
 
 | Edge Case | Plan Task(s) | Evidence Target | Status |
 |---|---|---|---|
-| Internet terputus | Task 15 | edge-case evidence | gap |
+| Internet terputus | Task 15 | edge-case evidence | partial |
 | Kamera mati | Task 6, 15 | edge-case evidence | gap |
 | Permission kamera ditolak | Task 6, 15 | edge-case evidence | gap |
 | Device restart | Task 15 | edge-case evidence | gap |
