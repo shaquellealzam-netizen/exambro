@@ -11,8 +11,11 @@ import androidx.compose.runtime.setValue
 import com.exambro.student.data.AnswerAutosaveService
 import com.exambro.student.data.ExamSession
 import com.exambro.student.data.LiveExamRepository
+import com.exambro.student.data.InMemoryResumePointerRepository
 import com.exambro.student.data.LiveQuestion
 import com.exambro.student.data.RealtimeEventClient
+import com.exambro.student.data.ResumePointer
+import com.exambro.student.data.ResumePointerRepository
 import com.exambro.student.data.SupabaseSessionRepository
 import com.exambro.student.data.WarningStreamRepository
 import com.exambro.student.security.SecureExamController
@@ -24,6 +27,7 @@ import com.exambro.student.ui.QuestionEssayScreen
 import com.exambro.student.ui.QuestionMcqScreen
 import com.exambro.student.ui.ResultScreen
 import com.exambro.student.ui.TokenEntryScreen
+import com.exambro.student.ui.RecoveryScreen
 import com.exambro.student.ui.WarningOverlayScreen
 
 sealed class AppRoute {
@@ -33,11 +37,16 @@ sealed class AppRoute {
     data class Exam(val session: ExamSession) : AppRoute()
     data class Warning(val session: ExamSession, val message: String) : AppRoute()
     data class AppBackgrounded(val session: ExamSession) : AppRoute()
+    data class Recovery(val pointer: ResumePointer) : AppRoute()
     data class Result(val session: ExamSession) : AppRoute()
 }
 
+fun initialRouteFromPointer(pointer: ResumePointer?): AppRoute {
+    return pointer?.let { AppRoute.Recovery(it) } ?: AppRoute.Login
+}
+
 @Composable
-fun ExamBroApp() {
+fun ExamBroApp(resumeRepository: ResumePointerRepository = InMemoryResumePointerRepository()) {
     val sessionRepository = remember { SupabaseSessionRepository() }
     val liveExamRepository = remember { LiveExamRepository(isLiveConfigured = sessionRepository.isConfigured()) }
     val warningRepository = remember { WarningStreamRepository() }
@@ -45,7 +54,8 @@ fun ExamBroApp() {
     val secureExamController = remember { SecureExamController() }
     val autosaveService = remember { AnswerAutosaveService() }
 
-    var route by remember { mutableStateOf<AppRoute>(AppRoute.Login) }
+    var pendingResumePointer by remember { mutableStateOf(resumeRepository.load()) }
+    var route by remember { mutableStateOf(initialRouteFromPointer(pendingResumePointer)) }
     var authError by remember { mutableStateOf<String?>(null) }
     var autosaveStatus by remember { mutableStateOf("idle") }
     var currentQuestionIndex by remember { mutableStateOf(0) }
@@ -68,9 +78,32 @@ fun ExamBroApp() {
                     val result = sessionRepository.startSession(token, studentId)
                     result.onSuccess { session ->
                         authError = null
+                        resumeRepository.save(
+                            ResumePointer(
+                                sessionId = session.sessionId,
+                                examId = session.examId,
+                                studentId = studentId,
+                                endTimeIso = session.endTime,
+                                lastQuestionIndex = 0,
+                            ),
+                        )
                         route = AppRoute.CameraPermission(session)
                     }.onFailure {
-                        authError = it.message ?: "Gagal memulai session"
+                        val message = it.message ?: "Gagal memulai session"
+                        authError = message
+
+                        if (message.contains("supabase_not_configured")) {
+                            val pointer = ResumePointer(
+                                sessionId = "not-configured",
+                                examId = "not-configured",
+                                studentId = studentId,
+                                endTimeIso = "not-configured",
+                                lastQuestionIndex = 0,
+                            )
+                            pendingResumePointer = pointer
+                            resumeRepository.save(pointer)
+                            route = AppRoute.Recovery(pointer)
+                        }
                     }
                 },
             )
@@ -95,7 +128,32 @@ fun ExamBroApp() {
                     loaded.onSuccess {
                         questions.clear()
                         questions.addAll(it.questions)
-                        currentQuestionIndex = 0
+
+                        answers.clear()
+                        for (q in it.questions) {
+                            val hydrated = q.currentAnswer
+                            if (!hydrated.isNullOrBlank()) {
+                                answers[q.id] = hydrated
+                            }
+                        }
+
+                        val pointer = pendingResumePointer
+                        val isMatchingPointer = pointer != null &&
+                            pointer.sessionId == current.session.sessionId &&
+                            pointer.examId == current.session.examId
+
+                        if (isMatchingPointer && questions.isNotEmpty()) {
+                            val safePointer = pointer ?: return@onSuccess
+                            currentQuestionIndex = safePointer.lastQuestionIndex.coerceIn(0, questions.lastIndex)
+                            pendingResumePointer = null
+                            resumeRepository.clear()
+                        } else {
+                            currentQuestionIndex = 0
+                            if (pointer != null) {
+                                pendingResumePointer = null
+                                resumeRepository.clear()
+                            }
+                        }
                     }
                 }
             }
@@ -137,6 +195,8 @@ fun ExamBroApp() {
                         }
                     }
                     secureExamController.disableSecureMode()
+                    resumeRepository.clear()
+                    pendingResumePointer = null
                     route = AppRoute.Result(current.session)
                 },
                 questionContent = {
@@ -163,9 +223,21 @@ fun ExamBroApp() {
                                         "failed"
                                     }
 
-                                    if (currentQuestionIndex < questions.lastIndex) {
-                                        currentQuestionIndex += 1
+                                    val nextIndex = if (currentQuestionIndex < questions.lastIndex) {
+                                        currentQuestionIndex + 1
+                                    } else {
+                                        currentQuestionIndex
                                     }
+                                    currentQuestionIndex = nextIndex
+                                    resumeRepository.save(
+                                        ResumePointer(
+                                            sessionId = current.session.sessionId,
+                                            examId = current.session.examId,
+                                            studentId = "unknown",
+                                            endTimeIso = current.session.endTime,
+                                            lastQuestionIndex = nextIndex,
+                                        ),
+                                    )
                                 },
                             )
                         }
@@ -188,13 +260,48 @@ fun ExamBroApp() {
                                         "failed"
                                     }
 
-                                    if (currentQuestionIndex < questions.lastIndex) {
-                                        currentQuestionIndex += 1
+                                    val nextIndex = if (currentQuestionIndex < questions.lastIndex) {
+                                        currentQuestionIndex + 1
+                                    } else {
+                                        currentQuestionIndex
                                     }
+                                    currentQuestionIndex = nextIndex
+                                    resumeRepository.save(
+                                        ResumePointer(
+                                            sessionId = current.session.sessionId,
+                                            examId = current.session.examId,
+                                            studentId = "unknown",
+                                            endTimeIso = current.session.endTime,
+                                            lastQuestionIndex = nextIndex,
+                                        ),
+                                    )
                                 },
                             )
                         }
                     }
+                },
+            )
+        }
+
+        is AppRoute.Recovery -> {
+            RecoveryScreen(
+                headline = "Pemulihan Ujian",
+                detail = "Konfigurasi live belum siap. Anda bisa melanjutkan lewat token entry atau mulai ulang dari login.",
+                primaryLabel = "Lanjut ke token",
+                onPrimary = {
+                    authError = null
+                    route = AppRoute.TokenEntry
+                },
+                secondaryLabel = "Mulai ulang",
+                onSecondary = {
+                    authError = null
+                    resumeRepository.clear()
+                    pendingResumePointer = null
+                    questions.clear()
+                    answers.clear()
+                    autosaveStatus = "idle"
+                    currentQuestionIndex = 0
+                    route = AppRoute.Login
                 },
             )
         }
@@ -221,6 +328,8 @@ fun ExamBroApp() {
             ResultScreen(
                 examTitle = current.session.examTitle,
                 onBackToLogin = {
+                    resumeRepository.clear()
+                    pendingResumePointer = null
                     questions.clear()
                     answers.clear()
                     autosaveStatus = "idle"

@@ -1,0 +1,39 @@
+{
+  "generatedAt": "",
+  "operator": "",
+  "device": {
+    "model": "",
+    "androidVersion": "",
+    "buildType": "debug"
+  },
+  "examSession": {
+    "sessionId": "",
+    "examId": "",
+    "studentId": ""
+  },
+  "steps": [
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Force-stop / terminate app saat exam active",
+      "observed": "",
+      "pass": false
+    },
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Buka app kembali dan cek recovery screen",
+      "observed": "",
+      "pass": false
+    },
+    {
+      "t0": "",
+      "t1": "",
+      "action": "Verifikasi session/answers/state setelah relaunch",
+      "observed": "",
+      "pass": false
+    }
+  ],
+  "verdict": "fail",
+  "notes": ""
+}

@@ -6,6 +6,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 private const val FUNCTION_AUTH_SESSION = "/functions/v1/auth-session"
+private const val FUNCTION_SESSION_POLICY = "/functions/v1/session-policy"
 
 data class ExamSession(
     val sessionId: String,
@@ -42,7 +43,7 @@ class SupabaseSessionRepository {
 
             val statusCode = connection.responseCode
             val source = if (statusCode in 200..299) connection.inputStream else connection.errorStream
-            val body = source.bufferedReader().use(BufferedReader::readText)
+            val body = source?.bufferedReader()?.use(BufferedReader::readText).orEmpty()
 
             if (statusCode !in 200..299) {
                 throw IllegalStateException(extractJsonString(body, "error") ?: "auth_session_failed")
@@ -54,6 +55,50 @@ class SupabaseSessionRepository {
                 examTitle = extractJsonString(body, "examTitle") ?: "",
                 cameraRequired = extractJsonBoolean(body, "cameraRequired") ?: false,
                 endTime = extractJsonString(body, "endTime") ?: "",
+            )
+        }
+    }
+
+    data class SessionPolicyResult(
+        val valid: Boolean,
+        val status: String,
+        val reason: String?,
+    )
+
+    fun fetchSessionPolicy(sessionId: String): Result<SessionPolicyResult> {
+        if (!isConfigured()) {
+            return Result.failure(IllegalStateException("supabase_not_configured"))
+        }
+
+        return runCatching {
+            val endpoint = URL(BuildConfig.SUPABASE_URL + FUNCTION_SESSION_POLICY)
+            val connection = (endpoint.openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                setRequestProperty("Authorization", "Bearer ${BuildConfig.SUPABASE_ANON_KEY}")
+                setRequestProperty("x-session-id", sessionId)
+            }
+
+            val statusCode = connection.responseCode
+            val source = if (statusCode in 200..299) connection.inputStream else connection.errorStream
+            val body = source?.bufferedReader()?.use(BufferedReader::readText).orEmpty()
+
+            if (statusCode !in 200..299) {
+                throw IllegalStateException(extractJsonString(body, "error") ?: "session_policy_failed")
+            }
+
+            val valid = extractJsonBoolean(body, "valid")
+                ?: throw IllegalStateException("session_policy_invalid_payload_missing_valid")
+            val status = extractJsonString(body, "status")
+                ?: if (valid) {
+                    throw IllegalStateException("session_policy_invalid_payload_missing_status")
+                } else {
+                    "unknown"
+                }
+
+            SessionPolicyResult(
+                valid = valid,
+                status = status,
+                reason = extractJsonString(body, "reason"),
             )
         }
     }
