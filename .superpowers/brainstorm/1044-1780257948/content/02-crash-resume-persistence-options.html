@@ -1,0 +1,38 @@
+<h1>Crash / Restart Resume — pilih scope persistence</h1>
+<p class="subtitle">Opsi ini menentukan seberapa bagus UX setelah app crash/restart sebelum exam selesai.</p>
+
+<h2>Flow ringkas</h2>
+<pre class="code">App launch
+  ├─ no persisted session → Login
+  └─ persisted session → Recovery Screen → validate backend (session-policy) → lanjut / selesai / expired</pre>
+
+<div class="options">
+  <div class="option" data-choice="persist-minimal" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Minimal (cepat)</h3>
+      <p>Persist: sessionId, examId, endTime, studentId</p>
+      <p class="muted">Pros: implement cepat. Cons: UI tidak hydrate jawaban lama (kecuali user ketik ulang).</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="persist-pointer" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Pointer (lebih nyaman)</h3>
+      <p>Minimal + lastQuestionIndex</p>
+      <p class="muted">Pros: balik ke soal terakhir. Cons: jawaban tetap belum hydrate otomatis.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="persist-full" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Full UX (paling lengkap)</h3>
+      <p>Pointer + hydrate answers dari backend</p>
+      <p class="muted">Pros: UX terbaik. Cons: butuh endpoint baru: get answers by session.</p>
+    </div>
+  </div>
+</div>
+
+<p class="muted">Klik salah satu opsi. Setelah terpilih, ketik “udah” di terminal.</p>

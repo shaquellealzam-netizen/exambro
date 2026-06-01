@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-27T15:48:52.122Z",
+  "generatedAt": "2026-05-31T15:27:58.661Z",
   "targets": [
     "warning_flow_load",
     "session_policy_load",
@@ -12,24 +12,24 @@
       "totalRequests": 10,
       "successCount": 10,
       "failureCount": 0,
-      "averageMs": 0.002,
-      "p95Ms": 0.009
+      "averageMs": 0.005,
+      "p95Ms": 0.017
     },
     {
       "target": "session_policy_load",
       "totalRequests": 10,
       "successCount": 10,
       "failureCount": 0,
-      "averageMs": 0.002,
-      "p95Ms": 0.009
+      "averageMs": 0.005,
+      "p95Ms": 0.019
     },
     {
       "target": "realtime_event_load",
       "totalRequests": 10,
       "successCount": 10,
       "failureCount": 0,
-      "averageMs": 0.001,
-      "p95Ms": 0.003
+      "averageMs": 0.003,
+      "p95Ms": 0.014
     },
     {
       "target": "event_log_load",
@@ -37,7 +37,7 @@
       "successCount": 10,
       "failureCount": 0,
       "averageMs": 0.002,
-      "p95Ms": 0.008
+      "p95Ms": 0.009
     }
   ]
 }

@@ -1,10 +1,10 @@
 # Production-Like Drill Results
 
-Generated at: 2026-05-27T15:48:51.485Z
+Generated at: 2026-05-31T15:27:52.694Z
 
 | Drill | Duration (ms) | Status |
 |---|---:|---|
-| warning_flow_drill | 0.01 | pass |
-| load_soal_drill | 0.01 | pass |
-| event_persistence_drill | 0.005 | pass |
-| camera_session_mapping_drill | 0.006 | pass |
+| warning_flow_drill | 0.016 | pass |
+| load_soal_drill | 0.02 | pass |
+| event_persistence_drill | 0.012 | pass |
+| camera_session_mapping_drill | 0.013 | pass |

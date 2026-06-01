@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-27T15:48:51.485Z",
+  "generatedAt": "2026-05-31T15:27:52.694Z",
   "targets": [
     "warning_flow_drill",
     "load_soal_drill",
@@ -9,28 +9,28 @@
   "runs": [
     {
       "name": "warning_flow_drill",
-      "durationMs": 0.01,
+      "durationMs": 0.016,
       "result": {
         "status": "pass"
       }
     },
     {
       "name": "load_soal_drill",
-      "durationMs": 0.01,
+      "durationMs": 0.02,
       "result": {
         "status": "pass"
       }
     },
     {
       "name": "event_persistence_drill",
-      "durationMs": 0.005,
+      "durationMs": 0.012,
       "result": {
         "status": "pass"
       }
     },
     {
       "name": "camera_session_mapping_drill",
-      "durationMs": 0.006,
+      "durationMs": 0.013,
       "result": {
         "status": "pass"
       }

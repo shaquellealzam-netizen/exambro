@@ -1,0 +1,71 @@
+<main class="stack gap-6">
+  <header class="stack gap-2">
+    <h1>Crash / Restart Resume Flow (Option 2)</h1>
+    <p class="muted">Target: setelah app crash/restart, user masuk ke Recovery Screen, backend validate dulu, lalu lanjut ujian.</p>
+  </header>
+
+  <section class="card stack gap-3">
+    <h2>Flow Diagram</h2>
+    <pre class="code">App launch
+  ├─ if no persisted session → Login
+  └─ if persisted session exists
+        ↓
+     Recovery Screen
+        ↓ (tap "Lanjut")
+   Backend validate (session-policy)
+        ├─ active & not ended → Exam Screen
+        ├─ submitted → Result Screen
+        └─ ended/invalid → Token Entry + message
+
+During exam
+  - autosave answers to backend
+  - persist minimal resume pointer locally</pre>
+  </section>
+
+  <section class="card stack gap-3">
+    <h2>What to persist locally?</h2>
+    <p class="muted">Pick a persistence scope (trade-off: simplicity vs UX correctness).</p>
+
+    <div class="grid cols-3 gap-3">
+      <button class="choice" data-choice="persist-minimal">
+        <h3>Minimal</h3>
+        <p class="muted">sessionId + examId + endTime + studentId</p>
+        <ul>
+          <li>Fast to implement</li>
+          <li>Recovery gets you back in</li>
+          <li>But UI may not show previously autosaved answers</li>
+        </ul>
+      </button>
+
+      <button class="choice" data-choice="persist-pointer">
+        <h3>Pointer</h3>
+        <p class="muted">Minimal + lastQuestionIndex</p>
+        <ul>
+          <li>Resume where you left off</li>
+          <li>Still no answer hydration</li>
+        </ul>
+      </button>
+
+      <button class="choice" data-choice="persist-full">
+        <h3>Full UX</h3>
+        <p class="muted">Pointer + answer hydration from backend</p>
+        <ul>
+          <li>Best UX</li>
+          <li>Needs new endpoint: get answers for session</li>
+          <li>More backend work</li>
+        </ul>
+      </button>
+    </div>
+  </section>
+
+  <footer class="card">
+    <p class="muted">Click one option to choose it.</p>
+  </footer>
+</main>
+
+<style>
+  .choice{ text-align:left; border:1px solid var(--border); padding:14px; border-radius:12px; background:var(--panel); cursor:pointer; }
+  .choice:hover{ border-color: var(--accent); }
+  .choice h3{ margin:0 0 6px 0; }
+  .choice ul{ margin:10px 0 0 18px; }
+</style>
